@@ -1,5 +1,5 @@
 ---
-title: "SDE Intern"
+title: "Software Development Engineer Intern (SDE Intern)"
 company: "Docstribe AI"
 excerpt: "Built production voice agents, an internal microservice, and prescription OCR and scribe features during a three-month internship."
 start: "2026-05"
