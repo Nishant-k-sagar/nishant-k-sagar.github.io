@@ -1,6 +1,7 @@
 ---
 title: "A beginner's guide to AI and agentic engineering"
 date: "2026-11-16"
+cover: "/images/og/blog/a-beginner-s-guide-to-ai-and-agentic-engineering.png"
 tags: ["AI", "Agentic engineering", "Dev"]
 status: "published"
 excerpt: "With the rise of AI and coding agent  - the development canvas has changed vastly. This guide will include the agentic role in current development roles."

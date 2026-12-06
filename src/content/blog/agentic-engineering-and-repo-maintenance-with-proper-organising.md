@@ -1,6 +1,7 @@
 ---
 title: "Agentic engineering and Repo maintenance with proper organising"
 date: "2026-11-16"
+cover: "/images/og/blog/agentic-engineering-and-repo-maintenance-with-proper-organising.png"
 tags: ["AI", "git", "Dev"]
 status: "published"
 excerpt: "In the modern agentic development, It is very crucial to keeping the repo organized. The reasoning behind it is how agents work inertly."

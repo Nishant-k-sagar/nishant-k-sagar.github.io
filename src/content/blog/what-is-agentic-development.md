@@ -1,6 +1,7 @@
 ---
 title: "What is agentic development?"
 date: "2026-11-18"
+cover: "/images/og/blog/what-is-agentic-development.png"
 tags: ["AI", "Agentic engineering", "Dev"]
 status: "published"
 excerpt: "Before agentic development, we need to understand what an agent is. This first post of the guide covers agents, workflows, compound AI systems and how agentic coding differs from conventional development."

@@ -1,6 +1,7 @@
 ---
 title: "Optimizing Tailwind CSS for Performance"
 date: "2026-04-09"
+cover: "/images/og/blog/tailwind-css-performance-optimization.png"
 tags: ["Tailwind", "CSS", "Performance"]
 status: "published"
 excerpt: "Practical techniques to keep your Tailwind CSS bundle small and your UI fast without sacrificing flexibility."

@@ -1,6 +1,7 @@
 ---
 title: "The latest isn’t necessarily the best"
 date: "2026-04-12"
+cover: "/images/og/blog/latest-is-not-the-best-always.png"
 tags: ["dev", "workflow", "dependencies"]
 status: "published"
 excerpt: "We often assume that the latest release is the best release, but that is not always the case."
