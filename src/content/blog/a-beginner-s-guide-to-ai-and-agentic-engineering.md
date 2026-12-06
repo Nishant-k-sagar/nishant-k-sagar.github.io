@@ -41,5 +41,6 @@ Now enlisting the content.
 
 ## 1. Foundations
 1. What Agentic Development Is: Workflows vs Agents, Compound AI Systems, and Why It Is Not Just Faster Coding [read here](/blog/what-is-agentic-development/)
+2. Anatomy of an Agent: Models, Tools, Context, Loop, Harness, and How One Turn Works [read here](/blog/anatomy-of-an-agent/)
 
 to be continued..

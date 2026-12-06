@@ -52,3 +52,16 @@ const { wrapCode = false } = Astro.props;
     });
   }
 </script>
+
+<style is:global>
+  /* Mermaid measures label text with its own font before it renders. Prose
+     styles would re-font and re-space the labels, so the measured width no
+     longer matches and the text gets clipped. Keep Mermaid's own typography. */
+  .mermaid-diagram,
+  .mermaid-diagram * {
+    font-family: "trebuchet ms", verdana, arial, sans-serif !important;
+  }
+  .mermaid-diagram p {
+    margin: 0 !important;
+  }
+</style>
