@@ -1,6 +1,7 @@
 ---
 title: "Anatomy of an Agent: Models, Tools, Context, Loop, Harness, and How One Turn Works"
 date: "2026-12-06"
+cover: "/images/og/blog/anatomy-of-an-agent.png"
 tags: ["AI Agents", "Orchestration", "Harness"]
 status: "published"
 excerpt: "An agent is more than a model with a system prompt. This post breaks down the model and the harness, the components inside the harness, and follows a single agent turn from request to final response."

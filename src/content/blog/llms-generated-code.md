@@ -1,6 +1,7 @@
 ---
 title: "LLMs generated code: Positives, Negatives and Loopholes"
 date: "2026-04-13"
+cover: "/images/og/blog/llms-generated-code.png"
 tags: ["LLMs", "AI", "vibe code"]
 status: "published"
 excerpt: "We are living in an era of AI, and LLMs are here to stay. They are highly capable of writing code, all types good, bad and ugly."

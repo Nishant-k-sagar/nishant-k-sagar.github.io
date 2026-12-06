@@ -14,6 +14,7 @@ All work must follow:
 - Everything resolved at build time
 - Git push is the only publishing mechanism
 - No emojies in code or content at all. Avoid emojies at all cost.
+- AGENTS.md must always mirror the real repo — update it in the same commit whenever files, routes, components, utils, configs, or workflows are added, moved, renamed, or removed
 
 ---
 
@@ -251,7 +252,9 @@ portfolio/
     icon-192.png, icon-512.png
     site.webmanifest
     robots.txt
-    images/og-default.png         ← default social card
+    images/
+      og-default.png              ← default social card
+      og/blog/<slug>.png          ← per-post social card, 1200x630
 
   .github/
     workflows/
@@ -401,6 +404,7 @@ RSS — `/rss.xml.ts`:
 - Never commit uncompressed originals
 - Never store images in `/src/` — only `/public/images/`
 - Never reference images by absolute external URL unless it is a cover from an external source
+- Every published blog post has a 1200x630 card at `/public/images/og/blog/<slug>.png`, referenced as `cover` in its frontmatter
 
 ---
 
@@ -612,6 +616,7 @@ A change is complete only when all of the following pass:
 - Site deploys and is live at the correct URL
 - No unnecessary increase in bundle size
 - Lighthouse score does not regress
+- AGENTS.md structure sections match the actual repository — no stale, missing, or renamed entries
 
 ---
 
