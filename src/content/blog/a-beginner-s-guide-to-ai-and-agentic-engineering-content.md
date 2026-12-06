@@ -22,8 +22,8 @@ After spending good times on system design, I am going all in Agentic engineerin
 ## Agentic Development — Content
 
 ## Part I — Foundations
-1. What Agentic Development Is: Workflows vs Agents, Compound AI Systems, and Why It Is Not Just Faster Coding
-2. Anatomy of an Agent: Models, Tools, Context, Loop, Harness, and How One Turn Works
+1. What Agentic Development Is: Workflows vs Agents, Compound AI Systems, and Why It Is Not Just Faster Coding [read here](/blog/what-is-agentic-development/)
+2. Anatomy of an Agent: Models, Tools, Context, Loop, Harness, and How One Turn Works [read here](/blog/anatomy-of-an-agent/)
 3. The Harness Landscape: Claude Code, Codex, Cursor, Copilot, Kiro, Gemini CLI, Aider, opencode, deepseek
 4. Agentic Use Cases: Use-Case Selection Criteria, What to Delegate, What to Keep
 
