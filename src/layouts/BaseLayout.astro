@@ -49,7 +49,7 @@ const imageUrl = new URL(image, Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#ecfdf5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f1f2ee" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)" />
 
     <link rel="alternate" type="application/rss+xml" title="Nishant Kumar Sagar" href="/rss.xml" />
@@ -78,7 +78,7 @@ const imageUrl = new URL(image, Astro.site).href;
         <script is:inline>
       (function () {
         var STORAGE_KEY = 'ns:palette'
-        var DEFAULTS = { bgHue: 156, bgSat: 50, lightBg: 96, darkBg: 8, accentHue: 156, accentSat: 65, accentL: 30, accentLD: 72, inkHue: 156, inkSat: 8, inkL: 10, inkLD: 97, bgStyle: 'off' }
+        var DEFAULTS = { bgHue: 68, bgSat: 14, lightBg: 94, darkBg: 8, accentHue: 156, accentSat: 65, accentL: 30, accentLD: 72, inkHue: 156, inkSat: 8, inkL: 10, inkLD: 97, bgStyle: 'off' }
 
         function finite(value, fallback) { var n = Number(value); return Number.isFinite(n) ? n : fallback }
         function clamp(value, min, max) { return Math.min(max, Math.max(min, value)) }
@@ -247,7 +247,7 @@ const imageUrl = new URL(image, Astro.site).href;
 <style is:global>
   :root {
     /* Backgrounds */
-    --color-bg: #ecfdf5;
+    --color-bg: #f1f2ee;
     --color-bg-2: #f5f5f4;
     --color-bg-3: #e7e5e4;
     --color-surface: #ffffff;

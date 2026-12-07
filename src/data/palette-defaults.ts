@@ -1,7 +1,7 @@
 export const PALETTE_DEFAULTS = {
-	bgHue: 156,
-	bgSat: 50,
-	lightBg: 96,
+	bgHue: 68,
+	bgSat: 14,
+	lightBg: 94,
 	darkBg: 8,
 	accentHue: 156,
 	accentSat: 65,
