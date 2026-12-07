@@ -205,45 +205,65 @@ portfolio/
   src/
     content/
       blog/                       ← markdown articles
+      experience/                 ← work history entries
       projects/                   ← markdown project entries
       pages/                      ← standalone markdown pages
       timeline/                   ← timeline entries
+      home/                       ← home page intro
+      skills/                     ← skill groups
+      socials/                    ← social links
 
     pages/
       index.astro                 → /
       blog.astro                  → /blog
       blog/[slug].astro           → /blog/post-slug
       projects.astro              → /projects
-      projects/[slug].astro       → /projects/post-slug
-      tags/[tag].astro            → /tags/javascript
+      projects/[slug].astro       → /projects/project-slug
+      experience/[slug].astro     → /experience/role-slug
       timeline.astro              → /timeline
-      timeline/[slug].astro       → /timeline/milestone
+      timeline/[slug].astro       → /timeline/entry-slug
+      tags.astro                  → /tags
+      tags/all.astro              → /tags/all
+      [page].astro                → /page-slug (content/pages, except about and now)
       about.astro                 → /about
       now.astro                   → /now
       socials.astro               → /socials
       search.astro                → /search
       search-index.json.ts        → /search-index.json
-      404.astro                   → /404.html
+      tag-network.json.ts         → /tag-network.json
       rss.xml.ts                  → /rss.xml
+      feed.json.ts                → /feed.json
+      llms.txt.ts                 → /llms.txt
+      llms-full.txt.ts            → /llms-full.txt
+      404.astro                   → /404.html
 
     layouts/
-      BaseLayout.astro            ← wraps every page (head, nav, footer, SEO)
+      BaseLayout.astro            ← wraps every page (head, theme, palette, nav, footer, SEO)
 
     components/
-      Header.astro
-      Footer.astro
+      Header.astro                ← nav, theme toggle, palette picker
+      Footer.astro                ← site footer
+      BackgroundPicker.astro      ← palette presets and background style
+      HeroLines.astro             ← animated line current behind the home hero
       BlogCard.astro              ← article preview card in listings
       ProjectCard.astro           ← project card in grid
+      ExperienceItem.astro        ← one work history row
       TagBadge.astro              ← pill tag with link
+      TagChip.astro               ← small tag label on cards
       SocialIcon.astro            ← social links
       ReadingTime.astro           ← word count / 200
+      RelatedItems.astro          ← related posts and projects block
       Prose.astro                 ← shared article body wrapper
+
+    data/
+      palette-defaults.ts         ← default palette values for the theme picker
 
     utils/
       generate-timeline.ts        ← parse and build timeline
       reading-time.ts             ← words / 200, returns "N min read"
       sort-posts.ts               ← sort by date descending
       format-date.ts              ← date formatting utils
+      tags.ts                     ← tag grouping and related-item matching
       urls.ts                     ← link generation helpers
 
   public/
@@ -424,6 +444,13 @@ Allowed interactive components (client-side JS):
 - Search bar (`SearchBar.astro`) — Fuse.js only
 - Mobile nav toggle — vanilla JS, no library
 - TOC highlight on scroll — vanilla JS, IntersectionObserver
+
+Motion and decoration rules:
+
+- The home hero line current (`HeroLines.astro`) is build-time SVG plus CSS keyframes only — no JS, no library
+- Paths are generated at build time from a fixed seed and must stay periodic over the tile width so the CSS loop has no visible seam
+- Any moving decorative layer must respect `prefers-reduced-motion: reduce` and must not sit above text
+- Decoration never gets its own runtime script or canvas repaint loop
 
 Forbidden:
 
@@ -641,19 +668,27 @@ A change is complete only when all of the following pass:
 
 | Route | File | Description |
 |---|---|---|
-| `/` | `pages/index.astro` | Hero, bio, featured posts, featured projects |
+| `/` | `pages/index.astro` | Hero with line current, bio, experience, featured posts, featured projects |
 | `/blog` | `pages/blog.astro` | Paginated post listing, tag filter |
 | `/blog/[slug]` | `pages/blog/[slug].astro` | Full article, reading time, tags, related via tags |
 | `/tags` | `pages/tags.astro` | Single index page with all tag groups (tag <-> post/project) |
+| `/tags/all` | `pages/tags/all.astro` | Flat list of every tag with counts |
 | `/tag-network.json` | `pages/tag-network.json.ts` | Build-time tag graph: tag edges, tag<->tag weights, item list |
 | `/projects` | `pages/projects.astro` | Projects grid |
 | `/projects/[slug]` | `pages/projects/[slug].astro` | Project detail, tech stack, links, related via tags |
+| `/experience/[slug]` | `pages/experience/[slug].astro` | One work history entry |
 | `/timeline` | `pages/timeline.astro` | Global timeline combining timeline entries, blogs, projects |
 | `/timeline/[slug]` | `pages/timeline/[slug].astro` | Timeline entry details |
+| `/[page]` | `pages/[page].astro` | Standalone pages from `content/pages` (about and now have their own routes) |
 | `/about` | `pages/about.astro` | Bio, background, skills |
 | `/now` | `pages/now.astro` | What you're currently working on |
 | `/socials` | `pages/socials.astro` | Social links / linktree alternative |
 | `/search` | `pages/search.astro` | Client-side search over the static index |
+| `/search-index.json` | `pages/search-index.json.ts` | Build-time search index |
+| `/rss.xml` | `pages/rss.xml.ts` | Published posts feed |
+| `/feed.json` | `pages/feed.json.ts` | JSON feed of published posts |
+| `/llms.txt` | `pages/llms.txt.ts` | Curated index for language models |
+| `/llms-full.txt` | `pages/llms-full.txt.ts` | Full text of published content for language models |
 | `/404.html` | `pages/404.astro` | Custom not-found page, excluded from the sitemap |
 
 ---

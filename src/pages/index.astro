@@ -5,6 +5,7 @@ import Footer from "../components/Footer.astro";
 import BlogCard from "../components/BlogCard.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ExperienceItem from "../components/ExperienceItem.astro";
+import HeroLines from "../components/HeroLines.astro";
 import { getCollection, render } from "astro:content";
 import { sortPosts, sortProjects } from "../utils/sort-posts";
 
@@ -73,6 +74,7 @@ const jsonLd = {
 		<!-- Hero Section -->
 		<section
 			class='relative py-4 sm:py-6 lg:py-8 px-4 sm:px-6 lg:px-8 overflow-hidden'>
+			<HeroLines />
 			<div class='max-w-5xl mx-auto relative'>
 				<h1
 					class='text-3xl sm:text-4xl font-semibold mb-4 font-serif text-text'>
