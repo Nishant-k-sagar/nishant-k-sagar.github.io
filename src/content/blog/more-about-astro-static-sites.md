@@ -3,6 +3,7 @@ title: "More about Astro Static Sites"
 date: "2026-04-05"
 cover: "/images/og/blog/more-about-astro-static-sites.png"
 tags: ["Astro", "Static Sites", "Performance"]
+subjects: ["Web Development"]
 status: "published"
 excerpt: "How Astro generates static websites at build time and why this architecture provides unmatched performance benefits for content sites."
 ---

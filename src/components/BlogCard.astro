@@ -1,6 +1,8 @@
 ---
 import { formatDate } from "../utils/format-date";
+import type { Subject } from "../utils/subjects";
 import { getPostUrl } from "../utils/urls";
+import SubjectBadge from "./SubjectBadge.astro";
 import TagChip from "./TagChip.astro";
 
 interface Props {
@@ -9,16 +11,20 @@ interface Props {
 	slug: string;
 	date: string;
 	tags: string[];
+	subjects: Subject[];
 	postNumber?: number;
 }
 
-const { title, excerpt, slug, date, tags, postNumber } = Astro.props;
+const { title, excerpt, slug, date, tags, subjects, postNumber } = Astro.props;
 
 const formattedDate = formatDate(date);
 ---
 
 <article
 	class='group border-b border-border dark:border-dark-border-2 py-4 hover:border-border-2 dark:hover:border-dark-border-2 transition-colors'>
+	<div class='mb-1'>
+		{subjects.map((subject) => <SubjectBadge subject={subject} />)}
+	</div>
 	<div class='flex items-center justify-between mb-1'>
 		<time class='text-[11px] text-text-3 dark:text-dark-text-3'
 			>{formattedDate}</time

@@ -2,6 +2,7 @@
 title: "Samvaad Website"
 date: "2026-04-10"
 tags: ["react", "PHP", "SQL"]
+subjects: ["Web Development"]
 status: "published"
 excerpt: "Samvaad Website is built for Literary and Quizzing Society of IIITDMJ."
 live: "https://github.com/nishant-k-sagar/samvaad-website"

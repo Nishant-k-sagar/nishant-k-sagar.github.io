@@ -2,6 +2,7 @@
 title: "Hey, I am Nishant"
 date: "2026-04-06"
 tags: ["astro", "tailwind", "website"]
+subjects: ["Web Development"]
 status: "published"
 excerpt: "My portfolio website built with Astro and Tailwind CSS. Explore it to know more about me."
 live: "https://example.com"

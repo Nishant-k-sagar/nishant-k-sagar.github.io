@@ -2,6 +2,7 @@
 title: "DSA-cookbook"
 date: "2026-04-10"
 tags: ["react", "typescript", "cosmosdb"]
+subjects: ["Algorithms"]
 status: "published"
 excerpt: "DSA-Cookbook is the collected essense of the famous DSA sheets available for interview preparation."
 live: "https://dsa-cookbook.cloudflare.pages.dev/"

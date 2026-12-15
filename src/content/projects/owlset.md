@@ -2,6 +2,7 @@
 title: "Owlset"
 date: "2026-04-10"
 tags: ["python", "streamlit", "sqlite", "RAG"]
+subjects: ["AI/ML"]
 status: "published"
 excerpt: "Owlset is a perfect onboarding repo helper for new developers."
 live: "https://github.com/nishant-k-sagar/owlset"

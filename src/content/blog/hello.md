@@ -3,6 +3,7 @@ title: "Hello"
 date: "2026-04-04"
 cover: "/images/og/blog/hello.png"
 tags: ["intro", "welcome"]
+subjects: ["Engineering Practices"]
 status: "published"
 excerpt: "Welcome to this corner of the internet! I'm excited to share my journey as a developer and creator."
 featured: true

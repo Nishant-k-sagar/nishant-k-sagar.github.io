@@ -3,6 +3,7 @@ title: "Tailwind Dark Mode Best Practices"
 date: "2026-04-05"
 cover: "/images/og/blog/tailwind-dark-mode-best-practices.png"
 tags: ["Tailwind", "CSS", "Dark Mode"]
+subjects: ["Web Development"]
 status: "published"
 excerpt: "The correct way to implement dark mode using Tailwind CSS with system preference detection and no page flash."
 featured: true

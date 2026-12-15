@@ -1,0 +1,14 @@
+---
+import type { Subject } from "../utils/subjects";
+
+interface Props {
+	subject: Subject;
+}
+
+const { subject } = Astro.props;
+---
+
+<span
+	class="inline-flex items-center text-[11px] font-semibold uppercase tracking-wider text-accent-text">
+	{subject}
+</span>

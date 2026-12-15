@@ -2,9 +2,13 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 import { isValidDate, isValidMonth } from './utils/format-date';
+import { SUBJECTS } from './utils/subjects';
 
 // Dates must be real dates (use YYYY-MM-DD). A typo fails the build instead of rendering "NaN-NaN-NaN".
 const dateString = z.string().refine(isValidDate, { message: 'Invalid date. Use YYYY-MM-DD, e.g. 2026-04-10' });
+
+// Exactly one subject per item (see utils/subjects.ts). A typo or a second subject fails the build.
+const subjects = z.array(z.enum(SUBJECTS)).length(1);
 
 
 const blog = defineCollection({
@@ -15,6 +19,7 @@ const blog = defineCollection({
     date: dateString,
     updated: dateString.optional(),
     tags: z.array(z.string()),
+    subjects,
     status: z.enum(['draft', 'published', 'archived']).optional().default('draft'),
     excerpt: z.string(),
     cover: z.string().optional(),
@@ -36,6 +41,7 @@ const projects = defineCollection({
     slug: z.string().optional(),
     date: dateString,
     tags: z.array(z.string()),
+    subjects,
     excerpt: z.string(),
     status: z.enum(['draft', 'published', 'archived']).optional().default('draft'),
     github: z.string().optional(),

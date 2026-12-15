@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import SubjectBadge from '../../components/SubjectBadge.astro';
 import TagBadge from '../../components/TagBadge.astro';
 import Prose from '../../components/Prose.astro';
 import RelatedItems from '../../components/RelatedItems.astro';
@@ -73,6 +74,9 @@ const related = findRelatedItems(
     <article class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
       <div class="max-w-5xl mx-auto">
         <header class="mb-4">
+          <div class="mb-2">
+            {project.data.subjects.map((subject) => <SubjectBadge subject={subject} />)}
+          </div>
           <div class="grid grid-cols-[1fr_auto] items-end gap-x-4 mb-2">
             <h1 class="text-xl sm:text-2xl lg:text-3xl font-semibold font-serif text-text max-w-[68ch]">{project.data.title}</h1>
             <time class="text-xs sm:text-sm text-text-2">{formatDate(project.data.date)}</time>

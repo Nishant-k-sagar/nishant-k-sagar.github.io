@@ -2,6 +2,7 @@
 title: "Ask - a cli tool"
 date: "2025-04-10"
 tags: ["python", "HTML", "groq API"]
+subjects: ["AI/ML"]
 status: "published"
 excerpt: "This tool was built to remove the overhead in visiting the internet and figuring out shell commands"
 live: "https://github.com/nishant-k-sagar/ask"

@@ -49,7 +49,10 @@ Required frontmatter fields:
 ```yaml
 title: string               # display title
 date: string                # ISO 8601 — e.g. 2024-01-15
-tags: string[]              # at least one tag required
+tags: string[]              # at least one tag required (per-post tags)
+subjects: string[]          # exactly one, from the fixed list in src/utils/subjects.ts:
+                            #   "AI/ML" | "Algorithms" | "System Design" |
+                            #   "Web Development" | "Engineering Practices"
 excerpt: string             # max 300 chars, used in cards + meta description
 ```
 
@@ -76,7 +79,8 @@ Required frontmatter fields:
 ```yaml
 title: string
 date: string
-tags: string[]
+tags: string[]              # per-post tags, at least one required
+subjects: string[]          # exactly one, from the fixed list in src/utils/subjects.ts (see Blog above)
 excerpt: string
 ```
 
@@ -155,6 +159,11 @@ status: ...
 ```
 
 The About page text lives in `/src/content/pages/about.md`.
+
+### Subjects vs tags
+
+- `tags` are the existing per-post tags: free-form, assigned in frontmatter, shown as pills on cards and detail pages, and grouped on `/tags`. Unchanged.
+- `subjects` are the content-level shelf one level above tags: a fixed list of five (`AI/ML`, `Algorithms`, `System Design`, `Web Development`, `Engineering Practices`) defined in `src/utils/subjects.ts`. Every blog post and project carries exactly one (`subjects: ["AI/ML"]`), enforced by the content schema enum + length check. Shown via `SubjectBadge.astro` on cards and detail pages only — there is no subjects index page and subjects are not part of the tag network or search index.
 
 ### Status rules
 
@@ -235,12 +244,15 @@ portfolio/
       BlogCard.astro              ← article preview card in listings
       ProjectCard.astro           ← project card in grid
       TagBadge.astro              ← pill tag with link
+      SubjectBadge.astro          ← fixed subject label (content-level shelf above tags)
       SocialIcon.astro            ← social links
       ReadingTime.astro           ← word count / 200
       Prose.astro                 ← shared article body wrapper
 
     utils/
       generate-timeline.ts        ← parse and build timeline
+      subjects.ts                 ← SUBJECTS fixed list + Subject type (one level above tags)
+      tags.ts                     ← tag network: normalization, edges, related items
       reading-time.ts             ← words / 200, returns "N min read"
       sort-posts.ts               ← sort by date descending
       format-date.ts              ← date formatting utils
@@ -643,11 +655,11 @@ A change is complete only when all of the following pass:
 |---|---|---|
 | `/` | `pages/index.astro` | Hero, bio, featured posts, featured projects |
 | `/blog` | `pages/blog.astro` | Paginated post listing, tag filter |
-| `/blog/[slug]` | `pages/blog/[slug].astro` | Full article, reading time, tags, related via tags |
+| `/blog/[slug]` | `pages/blog/[slug].astro` | Full article, reading time, subject, tags, related via tags |
 | `/tags` | `pages/tags.astro` | Single index page with all tag groups (tag <-> post/project) |
 | `/tag-network.json` | `pages/tag-network.json.ts` | Build-time tag graph: tag edges, tag<->tag weights, item list |
 | `/projects` | `pages/projects.astro` | Projects grid |
-| `/projects/[slug]` | `pages/projects/[slug].astro` | Project detail, tech stack, links, related via tags |
+| `/projects/[slug]` | `pages/projects/[slug].astro` | Project detail, subject, tech stack, links, related via tags |
 | `/timeline` | `pages/timeline.astro` | Global timeline combining timeline entries, blogs, projects |
 | `/timeline/[slug]` | `pages/timeline/[slug].astro` | Timeline entry details |
 | `/about` | `pages/about.astro` | Bio, background, skills |

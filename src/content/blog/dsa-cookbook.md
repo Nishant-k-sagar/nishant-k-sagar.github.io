@@ -3,6 +3,7 @@ title: "DSA-Cookbook"
 date: "2026-04-09"
 cover: "/images/og/blog/dsa-cookbook.png"
 tags: ["react", "typescript", "cosmosdb"]
+subjects: ["Algorithms"]
 status: "published"
 excerpt: "DSA-Cookbook is a collection of data structures and algorithms implemented in TypeScript and React."
 featured: true

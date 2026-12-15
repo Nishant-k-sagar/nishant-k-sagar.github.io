@@ -3,6 +3,7 @@ title: "Interesting story of Apache kafka named Kafka"
 date: "2026-11-12"
 cover: "/images/og/blog/interesting-story-of-apache-kafka-named-kafka.png"
 tags: ["Story", "Kafka", "Origin"]
+subjects: ["System Design"]
 status: "published"
 excerpt: "Kafka was built as a distributed messaging system, with an append-only commit log at its core, designed for high-throughput data ingestion."
 featured: false
