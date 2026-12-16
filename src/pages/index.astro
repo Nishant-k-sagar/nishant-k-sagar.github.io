@@ -100,10 +100,15 @@ const jsonLd = {
 								Experience
 							</h2>
 						</div>
-						<div>
-							{experiences.map((entry) => (
-								<ExperienceItem entry={entry} />
-							))}
+						<div class='relative'>
+							<span
+								aria-hidden='true'
+								class='absolute bottom-6 left-[5px] top-6 w-px bg-border'></span>
+							<div class='space-y-4'>
+								{experiences.map((entry) => (
+									<ExperienceItem entry={entry} />
+								))}
+							</div>
 						</div>
 					</div>
 				</section>
