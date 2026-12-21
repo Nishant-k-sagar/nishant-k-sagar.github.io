@@ -29,32 +29,35 @@ const searchActive =
 
 <header
 	class='bg-bg border-b border-border sticky top-0 z-50'>
-	<nav class='relative w-full px-4 sm:px-6 lg:px-8'>
-		<div class='flex items-center justify-between h-12 sm:h-14'>
+	<nav class='relative w-full px-3 sm:px-6 lg:px-8'>
+		<div class='flex items-center justify-between gap-2 h-12 sm:h-14'>
 			<a
 				href='/'
-				class='text-base font-bold font-serif text-text hover:text-accent-text transition-colors'>
+				class='text-[15px] sm:text-base font-bold font-serif text-text hover:text-accent-text transition-colors whitespace-nowrap shrink-0'>
 				./Nishant Kumar Sagar
 			</a>
 
 			<!-- Desktop Navigation -->
-			<div class='hidden md:flex items-center gap-6'>
-				{
-					navItems.map((item) => (
+			<div class='hidden lg:flex items-center gap-6'>
+				<div class='flex items-center gap-6'>
+					{
+						navItems.map((item) => (
 						<a
 							href={item.href}
 							class:list={[
-								"text-sm font-medium transition-colors hover:text-accent-text",
+								"text-sm font-medium transition-colors hover:text-accent-text border-b-2",
 								currentPath === item.href ||
 								(item.href !== "/" &&
 									currentPath.startsWith(item.href))
-									? "text-text font-medium border-b-2 border-accent"
-									: "text-text-2",
+									? "text-text font-medium border-accent"
+									: "text-text-2 border-transparent",
 							]}>
 							{item.label}
 						</a>
 					))
 				}
+				</div>
+				<div class='flex items-center gap-1'>
 				<button
 					type='button'
 					class='search-toggle w-9 h-9 rounded-lg flex items-center justify-center hover:bg-bg-3 transition-colors'
@@ -103,13 +106,14 @@ const searchActive =
 						></path>
 					</svg>
 				</button>
+				</div>
 			</div>
 
 			<!-- Mobile Navigation Buttons -->
-			<div class='md:hidden flex items-center gap-0.5'>
+			<div class='lg:hidden flex items-center gap-0.5 min-[400px]:gap-1'>
 				<button
 					type='button'
-					class='search-toggle w-9 h-9 bg-bg rounded-lg flex items-center justify-center hover:bg-bg-2 transition-colors'
+					class='search-toggle w-9 h-9 rounded-lg flex items-center justify-center hover:bg-bg-3 transition-colors'
 					aria-label='Search'
 					aria-controls='header-search'
 					aria-expanded='false'
@@ -140,7 +144,7 @@ const searchActive =
 					type='button'
 					aria-label='Toggle color theme'
 					title='Toggle color theme'
-					class='w-9 h-9 bg-bg rounded-lg flex items-center justify-center hover:bg-bg-2 transition-colors'>
+					class='w-9 h-9 rounded-lg flex items-center justify-center hover:bg-bg-3 transition-colors'>
 					<svg
 						class='w-4 h-4 text-text'
 						fill='none'
@@ -256,7 +260,7 @@ const searchActive =
 	<!-- Mobile Navigation Menu (Overlay) -->
 	<div
 		id='mobile-menu'
-		class='md:hidden hidden absolute top-full left-0 right-0 bg-bg border-b border-border shadow-lg'>
+		class='lg:hidden hidden absolute top-full left-0 right-0 bg-bg border-b border-border shadow-lg'>
 		<div class='px-4 py-1.5 space-y-0'>
 			{
 				navItems.map((item) => (
