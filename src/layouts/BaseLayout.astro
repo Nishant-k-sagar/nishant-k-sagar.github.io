@@ -295,6 +295,8 @@ const imageUrl = new URL(image, Astro.site).href;
     --max-layout: 1100px;
     --max-prose: 700px;
     --max-toc: 220px;
+    /* Reading measure: 68ch on narrow screens, growing with the viewport to ~90ch on very large displays */
+    --measure: clamp(68ch, calc(43ch + 24vw), 90ch);
   }
 
   .dark {
@@ -333,7 +335,7 @@ const imageUrl = new URL(image, Astro.site).href;
     text-wrap: pretty;
   }
   p, li, blockquote {
-    max-width: 68ch;
+    max-width: var(--measure);
     text-wrap: pretty;
     overflow-wrap: break-word;
     word-break: break-word;

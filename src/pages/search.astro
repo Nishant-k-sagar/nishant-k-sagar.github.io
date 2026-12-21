@@ -78,7 +78,7 @@ import Footer from '../components/Footer.astro';
         a.className = 'font-serif text-base font-semibold leading-snug text-accent-text hover:underline';
         const p = document.createElement('p');
         p.textContent = item.excerpt;
-        p.className = 'font-serif text-sm leading-[1.65] text-text-2 mt-1 max-w-[68ch]';
+        p.className = 'font-serif text-sm leading-[1.65] text-text-2 mt-1 max-w-[var(--measure)]';
         li.append(a, p);
         list.append(li);
       }
