@@ -22,40 +22,40 @@ Each frontier lab now ships a harness tuned to its own models, and a separate ec
 
 These are built to work through the terminal. They interact directly with repositories, read and modify files, execute commands and perform other development tasks. Some are tied to a single provider; others route to many.
 
-- **Claude Code:** Anthropic's coding agent. It provides repository exploration, subagents, skills, hooks, MCP integration and context management. [Product page](https://claude.com/product/claude-code) and [documentation](https://code.claude.com/docs/en/overview).
-- **Codex:** OpenAI's coding agent. It supports local development, delegated tasks, cloud execution and parallel agent workflows. [Product page](https://openai.com/codex/) and [open-source CLI](https://github.com/openai/codex).
-- **Gemini CLI:** Google's open-source terminal agent. It supports extensions, MCP, hooks, skills and subagents. [GitHub repository](https://github.com/google-gemini/gemini-cli).
-- **Aider:** An open-source AI pair programming tool. It follows a Git-based workflow, uses a repository map to understand the codebase, has an architect mode and supports multiple model providers. [aider.chat](https://aider.chat/).
-- **OpenCode:** An open-source coding agent that supports multiple model providers, custom agents, plugins and MCP integrations. [opencode.ai](https://opencode.ai/) and [documentation](https://opencode.ai/docs).
-- **Qwen Code:** Alibaba's open-source coding agent. It supports different model providers, skills, subagents and MCP. [GitHub repository](https://github.com/QwenLM/qwen-code).
-- **Amp:** A coding agent with multi-model support, specialized subagents and remote execution environments called Orbs. [ampcode.com](https://ampcode.com/).
-- **Goose:** An open-source agent developed by Block. It supports terminal and desktop workflows, extensions, recipes and MCP integrations, and can be used for tasks beyond software development. [GitHub repository](https://github.com/aaif-goose/goose).
+- **Claude Code:** Anthropic's coding agent. It provides repository exploration, subagents, skills, hooks, MCP integration and context management.
+- **Codex:** OpenAI's coding agent. It supports local development, delegated tasks, cloud execution and parallel agent workflows.
+- **Gemini CLI:** Google's open-source terminal agent. It supports extensions, MCP, hooks, skills and subagents.
+- **Aider:** An open-source AI pair programming tool. It follows a Git-based workflow, uses a repository map to understand the codebase, has an architect mode and supports multiple model providers.
+- **OpenCode:** An open-source coding agent that supports multiple model providers, custom agents, plugins and MCP integrations.
+- **Qwen Code:** Alibaba's open-source coding agent. It supports different model providers, skills, subagents and MCP.
+- **Amp:** A coding agent with multi-model support, specialized subagents and remote execution environments called Orbs.
+- **Goose:** An open-source agent developed by Block. It supports terminal and desktop workflows, extensions, recipes and MCP integrations, and can be used for tasks beyond software development.
 
 ## AI-powered IDEs and editor-integrated agents
 
 These tools bring AI capabilities directly into the development environment. They combine the traditional code editor experience with agentic workflows: codebase indexing, inline context, background tasks and project rules.
 
-- **Cursor:** An AI-powered code editor with codebase indexing, agent mode, background agents, project rules and model selection. [cursor.com](https://cursor.com/).
-- **Windsurf:** An AI-powered IDE with its Cascade agent, codebase understanding, memories, workflows and tool integrations. It now lives on as [Devin Desktop](https://devin.ai/desktop).
-- **GitHub Copilot:** Initially known for inline code completion, it has evolved into a broader ecosystem with chat, agent mode, coding agents, a CLI and GitHub integration. [GitHub Copilot](https://github.com/features/copilot).
-- **Kiro:** AWS's agentic development environment. It follows a specification-driven approach, where requirements are converted into design documents and implementation tasks. It also provides [steering files](https://kiro.dev/docs/steering/) and [hooks](https://kiro.dev/docs/hooks/). [kiro.dev](https://kiro.dev/).
-- **Google Antigravity:** Google's agentic development environment. It provides an IDE and an Agent Manager where multiple agents can work on development tasks, and agents can interact with the terminal and the browser. [antigravity.google](https://antigravity.google/) and [documentation](https://antigravity.google/docs/getting-started/).
-- **Zed:** A high-performance code editor with integrated AI features, an agent panel and support for external coding agents. [zed.dev](https://zed.dev/) and [agent documentation](https://zed.dev/docs/ai/overview).
-- **JetBrains Junie:** JetBrains' coding agent, integrated with its IDE ecosystem. It supports planning, project-aware development and CLI workflows. [junie.jetbrains.com](https://junie.jetbrains.com/).
-- **Continue:** An open-source AI development platform that allows developers to configure models, rules, context providers and tools. [continue.dev](https://continue.dev/).
-- **Cline:** An open-source coding agent available as an IDE extension and a CLI. It has separate Plan and Act modes, MCP integration and support for different model providers. [cline.bot](https://cline.bot/).
-- **Kilo Code:** An open-source coding agent available across IDE, CLI, desktop and cloud environments. It supports multiple models, specialized modes and configurable agent workflows. [kilo.ai](https://kilo.ai/).
+- **Cursor:** An AI-powered code editor with codebase indexing, agent mode, background agents, project rules and model selection.
+- **Windsurf:** An AI-powered IDE with its Cascade agent, codebase understanding, memories, workflows and tool integrations. It now lives on as Devin Desktop.
+- **GitHub Copilot:** Initially known for inline code completion, it has evolved into a broader ecosystem with chat, agent mode, coding agents, a CLI and GitHub integration.
+- **Kiro:** AWS's agentic development environment. It follows a specification-driven approach, where requirements are converted into design documents and implementation tasks. It also provides steering files and hooks.
+- **Google Antigravity:** Google's agentic development environment. It provides an IDE and an Agent Manager where multiple agents can work on development tasks, and agents can interact with the terminal and the browser.
+- **Zed:** A high-performance code editor with integrated AI features, an agent panel and support for external coding agents.
+- **JetBrains Junie:** JetBrains' coding agent, integrated with its IDE ecosystem. It supports planning, project-aware development and CLI workflows.
+- **Continue:** An open-source AI development platform that allows developers to configure models, rules, context providers and tools.
+- **Cline:** An open-source coding agent available as an IDE extension and a CLI. It has separate Plan and Act modes, MCP integration and support for different model providers.
+- **Kilo Code:** An open-source coding agent available across IDE, CLI, desktop and cloud environments. It supports multiple models, specialized modes and configurable agent workflows.
 
 ## Cloud-based and autonomous coding agents
 
 Another development in this ecosystem is the ability to run coding agents in remote or isolated environments. Instead of running every operation locally, development tasks can be assigned to agents that work in separate environments. They can explore repositories, modify files, execute tests and prepare changes for review.
 
-- **Devin:** An autonomous AI software engineering agent that can work on development tasks, execute code, test implementations and prepare pull requests. [devin.ai](https://devin.ai/).
-- **OpenHands:** An open-source platform for building and running autonomous software engineering agents. It provides isolated execution environments and an SDK for building custom agents. [openhands.dev](https://www.openhands.dev/) and [documentation](https://docs.openhands.dev/overview/introduction).
-- **Codex Cloud:** Runs coding tasks in isolated cloud environments with configured repositories, dependencies and tools. [Codex Cloud](https://learn.chatgpt.com/docs/cloud).
-- **GitHub Copilot coding agent:** Can work on assigned GitHub issues and development tasks and prepare changes for review. [GitHub documentation](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent).
-- **Cursor Background Agents:** Run development tasks in remote environments. [cursor.com](https://cursor.com/).
-- **Replit Agent:** An AI-powered development environment that can build applications, configure databases and handle deployment within the Replit ecosystem. [Replit Agent](https://replit.com/products/agent).
+- **Devin:** An autonomous AI software engineering agent that can work on development tasks, execute code, test implementations and prepare pull requests.
+- **OpenHands:** An open-source platform for building and running autonomous software engineering agents. It provides isolated execution environments and an SDK for building custom agents.
+- **Codex Cloud:** Runs coding tasks in isolated cloud environments with configured repositories, dependencies and tools.
+- **GitHub Copilot coding agent:** Can work on assigned GitHub issues and development tasks and prepare changes for review.
+- **Cursor Background Agents:** Run development tasks in remote environments.
+- **Replit Agent:** An AI-powered development environment that can build applications, configure databases and handle deployment within the Replit ecosystem.
 
 These categories are not completely separate. Several products now provide terminal, IDE and cloud-based experiences together.
 
@@ -65,18 +65,18 @@ It is important to understand that a model and its harness are two different com
 
 Some of the major model providers in this ecosystem include:
 
-- **Anthropic** - Claude: [claude.com](https://claude.com/product/overview)
-- **OpenAI** - GPT: [openai.com](https://openai.com/)
-- **Google** - Gemini: [deepmind.google/models/gemini](https://deepmind.google/models/gemini/)
-- **DeepSeek** - DeepSeek models: [deepseek.com](https://www.deepseek.com/)
-- **Alibaba** - Qwen: [qwen.ai](https://qwen.ai/)
-- **xAI** - Grok: [x.ai](https://x.ai/)
-- **Mistral** - Mistral models: [mistral.ai](https://mistral.ai/)
-- **Meta** - Llama: [dev.meta.ai](https://dev.meta.ai/)
+- **Anthropic** - Claude
+- **OpenAI** - GPT
+- **Google** - Gemini
+- **DeepSeek** - DeepSeek models
+- **Alibaba** - Qwen
+- **xAI** - Grok
+- **Mistral** - Mistral models
+- **Meta** - Llama
 
 Some companies have also built their own coding environments around their models, such as Claude Code, Codex, Gemini CLI and Qwen Code. Others build harnesses that accept models from multiple providers, with different levels of flexibility: OpenCode, Aider, Goose, Cline and Continue.
 
-DeepSeek has also open-sourced its own harness, which follows a plugin-based architecture. Model adapters, the tool registry, sessions and even the agent loop are plugins that can be extended or replaced. [GitHub repository](https://github.com/deepseek-ai/deepseek-harness) and [architecture documentation](https://deepseek-harness.github.io/deepseek-harness/en/reference/).
+DeepSeek has also open-sourced its own harness, which follows a plugin-based architecture. Model adapters, the tool registry, sessions and even the agent loop are plugins that can be extended or replaced. [Architecture documentation](https://deepseek-harness.github.io/deepseek-harness/en/reference/).
 
 ## How a coding harness actually works
 
@@ -123,13 +123,13 @@ This separation helps when working on larger features where implementation needs
 
 Subagents allow a primary agent to delegate specific tasks to other agents. For example, one agent can explore a repository, another can investigate a bug, while another can review an implementation. Each subagent can work with its own context window and tools, and the parent agent receives the results and uses them to continue the main task.
 
-Parallel execution also introduces another problem. Multiple agents may attempt to modify the same files or depend on changes made by other agents. Git worktrees and isolated execution environments help address this by providing separate working directories. Codex, Claude Code and OpenCode have different implementations of [agent delegation](https://code.claude.com/docs/en/sub-agents) and parallel workflows.
+Parallel execution also introduces another problem. Multiple agents may attempt to modify the same files or depend on changes made by other agents. Git worktrees and isolated execution environments help address this by providing separate working directories. Codex, Claude Code and OpenCode have different implementations of agent delegation and parallel workflows.
 
 ### 5. Tool execution and permissions
 
 Tools are what allow an agent to interact with its development environment. Some common tools include filesystem operations, terminal and shell commands, Git operations, browser interaction, database queries, external APIs, and testing and debugging tools.
 
-The harness manages how these tools are made available to the model and how their execution is controlled. For example, an agent might be allowed to read files automatically but require approval before executing certain shell commands or accessing sensitive resources. This introduces concepts such as permissions, [sandboxing](https://code.claude.com/docs/en/sandboxing), approval mechanisms and execution boundaries.
+The harness manages how these tools are made available to the model and how their execution is controlled. For example, an agent might be allowed to read files automatically but require approval before executing certain shell commands or accessing sensitive resources. This introduces concepts such as permissions, sandboxing, approval mechanisms and execution boundaries.
 
 ### 6. Verification and feedback loops
 
@@ -154,7 +154,7 @@ While exploring their implementations, a few concepts appear repeatedly.
 - **[Git worktrees](https://git-scm.com/docs/git-worktree):** Separate working directories that allow multiple agents to work on different tasks without interfering with each other's changes.
 - **[Context compaction](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents):** Summarizing accumulated context when the available context window becomes constrained.
 - **[Sandboxing](https://code.claude.com/docs/en/sandboxing):** Restricting the execution environment and permissions available to agents.
-- **[Agent instructions](https://agents.md/):** Project-specific rules and conventions supplied through instruction files and configurations.
+- **Agent instructions:** Project-specific rules and conventions supplied through instruction files and configurations.
 
 These components serve different purposes. MCP provides external connectivity, skills provide reusable capabilities, hooks allow predefined actions to be executed, and subagents help distribute work.
 
