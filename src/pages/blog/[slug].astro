@@ -105,20 +105,17 @@ const jsonLd = {
     <article class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
       <div class="max-w-5xl mx-auto">
         <header class="mb-4">
-          <div class="grid grid-cols-[1fr_auto] items-end gap-x-4 mb-2">
-            <h1 class="text-xl sm:text-2xl lg:text-3xl font-semibold font-serif text-text max-w-[68ch]">{post.data.title}</h1>
-            <div class="text-xs sm:text-sm text-text-2 text-right">
-              <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
-              <span aria-hidden="true"> &middot; </span>
-              <ReadingTime content={post.body ?? ''} />
-              {updated && (
-                <div class="text-text-3">Updated <time datetime={updated}>{formatDate(updated)}</time></div>
-              )}
-            </div>
-          </div>
-          
-          <div class="flex flex-wrap gap-2 mt-3 pl-0">
+          <div class="flex flex-wrap gap-2 mb-3">
             {post.data.tags.map((tag: string) => <TagBadge tag={tag} />)}
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-semibold font-serif text-text max-w-[var(--measure)] mb-2">{post.data.title}</h1>
+          <div class="text-xs sm:text-sm text-text-2">
+            <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
+            <span aria-hidden="true"> &middot; </span>
+            <ReadingTime content={post.body ?? ''} />
+            {updated && (
+              <div class="text-text-3">Updated <time datetime={updated}>{formatDate(updated)}</time></div>
+            )}
           </div>
         </header>
         
