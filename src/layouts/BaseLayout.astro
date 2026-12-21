@@ -295,8 +295,20 @@ const imageUrl = new URL(image, Astro.site).href;
     --max-layout: 1100px;
     --max-prose: 700px;
     --max-toc: 220px;
-    /* Reading measure: 68ch on narrow screens, growing with the viewport to ~90ch on very large displays */
-    --measure: clamp(68ch, calc(43ch + 24vw), 90ch);
+    /* Reading measure: nearly the content column width. Matches the max-w-5xl column and its
+       px-4/6/8 page padding, keeping a 32px inset so lines end just before the column edge.
+       Phones keep the full column width. */
+    --measure: calc(100vw - 32px);
+  }
+  @media (min-width: 640px) {
+    :root {
+      --measure: min(992px, calc(100vw - 80px));
+    }
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --measure: min(992px, calc(100vw - 96px));
+    }
   }
 
   .dark {
