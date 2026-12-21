@@ -11,7 +11,7 @@ import interLatinUrl from '@fontsource/inter/files/inter-latin-400-normal.woff2?
 interface Props {
   title: string;
   description?: string;
-  image?: string;      // path under /images, defaults to the site OG image
+  image?: string;      // social card path or URL, defaults to the site OG image
   type?: 'website' | 'article';
   canonical?: string;  // absolute URL, from frontmatter canonical_url
   noindex?: boolean;

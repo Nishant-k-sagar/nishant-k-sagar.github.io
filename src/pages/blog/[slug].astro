@@ -78,6 +78,8 @@ const related = findRelatedItems(
 const tocItems = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const showToc = tocItems.length >= 4;
 const updated = post.data.updated && post.data.updated !== post.data.date ? post.data.updated : undefined;
+// Posts without a hand-made cover get a card generated at build time by /og/[slug].png.ts.
+const ogImage = post.data.cover ?? `/og/${post.id}.png`;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -87,7 +89,7 @@ const jsonLd = {
   datePublished: new Date(post.data.date).toISOString(),
   dateModified: new Date(post.data.updated ?? post.data.date).toISOString(),
   author: { '@type': 'Person', name: 'Nishant Kumar Sagar' },
-  image: new URL(post.data.cover ?? '/images/og-default.png', Astro.site).href,
+  image: new URL(ogImage, Astro.site).href,
 };
 ---
 
@@ -96,7 +98,7 @@ const jsonLd = {
   description={post.data.seo_description ?? post.data.excerpt}
   canonical={post.data.canonical_url}
   type="article"
-  image={post.data.cover}
+  image={ogImage}
   jsonLd={jsonLd}
 >
   <Header />

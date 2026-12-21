@@ -58,7 +58,7 @@ Optional frontmatter fields:
 ```yaml
 slug: string                # optional slug override
 status: "draft" | "published" | "archived" (default: draft)
-cover: string               # optional image path under /images, used for social cards
+cover: string               # optional custom social card under /images; omitted = auto-generated at /og/<slug>.png
 series: string              # series title, must match exactly across posts
 series_order: number        # position within the series, 1-indexed
 featured: boolean           # show on homepage (default: false)
@@ -223,6 +223,7 @@ portfolio/
       socials.astro               → /socials
       search.astro                → /search
       search-index.json.ts        → /search-index.json
+      og/[slug].png.ts            → /og/post-slug.png (build-time card for posts without cover)
       404.astro                   → /404.html
       rss.xml.ts                  → /rss.xml
 
@@ -245,6 +246,8 @@ portfolio/
       sort-posts.ts               ← sort by date descending
       format-date.ts              ← date formatting utils
       urls.ts                     ← link generation helpers
+      tags.ts                     ← tag slugs, labels, related items
+      og-card.ts                  ← build-time 1200x630 social card renderer
 
   public/
     favicon.svg, favicon.ico
@@ -404,7 +407,7 @@ RSS — `/rss.xml.ts`:
 - Never commit uncompressed originals
 - Never store images in `/src/` — only `/public/images/`
 - Never reference images by absolute external URL unless it is a cover from an external source
-- Every published blog post has a 1200x630 card at `/public/images/og/blog/<slug>.png`, referenced as `cover` in its frontmatter
+- Every published blog post has a 1200x630 social card: set `cover` in frontmatter to a custom card under `/public/images/og/blog/<slug>.png`, or omit `cover` and the build generates `/og/<slug>.png` via `src/pages/og/[slug].png.ts` using `src/utils/og-card.ts` (no PNG committed)
 
 ---
 
@@ -654,6 +657,7 @@ A change is complete only when all of the following pass:
 | `/now` | `pages/now.astro` | What you're currently working on |
 | `/socials` | `pages/socials.astro` | Social links / linktree alternative |
 | `/search` | `pages/search.astro` | Client-side search over the static index |
+| `/og/[slug].png` | `pages/og/[slug].png.ts` | Build-time social card for posts without a `cover`, excluded from the sitemap |
 | `/404.html` | `pages/404.astro` | Custom not-found page, excluded from the sitemap |
 
 ---
