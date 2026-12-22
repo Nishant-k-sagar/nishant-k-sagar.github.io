@@ -35,12 +35,12 @@ function isActive(href: string): boolean {
 
 <header
 	class='bg-header-blur sticky top-0 z-50 border-b border-border font-sans backdrop-blur-md backdrop-saturate-150'>
-	<div class='relative mx-auto w-full max-w-4xl px-5 sm:px-8'>
+	<div class='relative mx-auto w-full max-w-5xl px-4 sm:px-8'>
 		<div class='flex h-14 items-center justify-between gap-3 lg:h-16'>
 			<a
 				href='/'
 				aria-label='Nishant Kumar Sagar, home'
-				class='inline-flex shrink-0 items-baseline whitespace-nowrap font-serif text-[17px] font-semibold tracking-[-0.01em] text-text transition-colors hover:text-accent-text sm:text-lg'>
+				class='inline-flex min-w-0 shrink-0 items-baseline whitespace-nowrap font-serif text-[15px] font-semibold tracking-[-0.01em] text-text transition-colors hover:text-accent-text sm:text-lg'>
 				<span class='text-accent-text'>./</span>Nishant Kumar Sagar
 			</a>
 
@@ -130,10 +130,10 @@ function isActive(href: string): boolean {
 			</div>
 
 			<!-- Mobile Navigation Buttons -->
-			<div class='flex items-center gap-0.5 lg:hidden'>
+			<div class='flex items-center gap-0 sm:gap-0.5 lg:hidden'>
 				<button
 					type='button'
-					class='search-toggle inline-flex h-9 w-9 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-bg-2 hover:text-text'
+					class='search-toggle inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-bg-2 hover:text-text sm:h-9 sm:w-9'
 					aria-label='Search'
 					aria-controls='header-search'
 					aria-expanded='false'
@@ -164,7 +164,7 @@ function isActive(href: string): boolean {
 					type='button'
 					aria-label='Toggle color theme'
 					title='Toggle color theme'
-					class='inline-flex h-9 w-9 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-bg-2 hover:text-text'>
+					class='inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-bg-2 hover:text-text sm:h-9 sm:w-9'>
 					<svg
 						class='h-[18px] w-[18px] dark:hidden'
 						fill='none'
@@ -196,7 +196,7 @@ function isActive(href: string): boolean {
 					aria-label='Toggle menu'
 					aria-controls='mobile-menu'
 					aria-expanded='false'
-					class='inline-flex h-9 w-9 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-bg-2 hover:text-text'>
+					class='inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-bg-2 hover:text-text sm:h-9 sm:w-9'>
 					<svg
 						id='hamburger-icon'
 						class='h-5 w-5'
@@ -232,7 +232,7 @@ function isActive(href: string): boolean {
 			id='header-search'
 			action='/search'
 			method='get'
-			class='hidden absolute inset-0 z-10 items-center bg-bg px-5 sm:px-8'>
+			class='hidden absolute inset-0 z-10 items-center bg-bg px-4 sm:px-8'>
 			<div class='mx-auto flex h-10 w-full max-w-xl items-center gap-1 rounded-full border border-border bg-surface pl-1.5 pr-1.5 shadow-sm transition duration-200 focus-within:border-accent sm:gap-1.5'>
 				<button
 					type='submit'
@@ -294,7 +294,7 @@ function isActive(href: string): boolean {
 	<div
 		id='mobile-menu'
 		class='hidden border-t border-border bg-bg shadow-xl shadow-black/5 lg:hidden'>
-		<nav aria-label='Mobile' class='mx-auto w-full max-w-4xl px-5 py-3 sm:px-8'>
+		<nav aria-label='Mobile' class='mx-auto w-full max-w-5xl px-5 py-3 sm:px-8'>
 			<div class='grid gap-0.5 sm:grid-cols-2'>
 				{
 					navItems.map((item) => (

@@ -24,7 +24,7 @@ const formattedDate = formatDateShort(date);
 			class='font-medium uppercase tracking-[0.08em] tabular-nums'>
 			{formattedDate}
 		</time>
-		<span class='ml-auto flex flex-wrap items-center gap-1.5'>
+		<span class='sm:ml-auto flex flex-wrap items-center gap-1.5'>
 			{tags.map((tag) => <TagChip tag={tag} small />)}
 		</span>
 	</div>

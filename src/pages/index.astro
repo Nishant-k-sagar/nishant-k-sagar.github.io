@@ -218,7 +218,7 @@ const jsonLd = {
 					id='skills-content'
 					class='grid transition-[grid-template-rows] duration-300 ease-out'
 					style='grid-template-rows: 0fr;'>
-					<div class='overflow-hidden'>
+					<div class='min-h-0 overflow-hidden' id='skills-content-inner'>
 						<div class='grid grid-cols-1 gap-4 pt-6 sm:grid-cols-2'>
 							{skillGroups.map((group) => (
 								<div class='rounded-2xl border border-border bg-surface p-5'>
@@ -244,15 +244,20 @@ const jsonLd = {
 			(() => {
 				const toggle = document.getElementById("skills-toggle");
 				const content = document.getElementById("skills-content");
+				const inner = document.getElementById("skills-content-inner");
 				const arrow = document.getElementById("skills-arrow");
 
 				if (!toggle || !content) return;
+
+				inner?.setAttribute("inert", "");
 
 				toggle.addEventListener("click", () => {
 					const willOpen = toggle.getAttribute("aria-expanded") !== "true";
 					toggle.setAttribute("aria-expanded", String(willOpen));
 					content.style.gridTemplateRows = willOpen ? "1fr" : "0fr";
 					arrow?.classList.toggle("rotate-180", willOpen);
+					if (willOpen) inner?.removeAttribute("inert");
+					else inner?.setAttribute("inert", "");
 				});
 			})();
 		</script>
