@@ -4,7 +4,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import Prose from '../../components/Prose.astro';
-import { formatDateShort } from '../../utils/format-date';
 
 export async function getStaticPaths() {
   const timeline = await getCollection('timeline', ({ data }) => data.status !== 'draft');
@@ -16,35 +15,22 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description || ''}>
   <Header />
-
-  <main id="main" class="flex-1">
-    <article class="site-section">
-      <div class="site-container">
-        <a
-          href="/timeline/"
-          class="mb-7 inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-text-2 transition-colors hover:text-accent-text"
-        >
-          <span aria-hidden="true">&larr;</span>
-          Timeline
-        </a>
-
-        <header class="mb-8">
-          <h1 class="max-w-[var(--measure)] font-serif text-[2rem] font-semibold leading-[1.15] tracking-[-0.025em] text-text sm:text-[2.5rem]">
-            {entry.data.title}
-          </h1>
-          <div class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-[13px] text-text-3">
-            <time datetime={entry.data.date} class="font-medium text-text-2">
-              {formatDateShort(entry.data.date)}
-            </time>
-            <span aria-hidden="true" class="text-border-2">/</span>
-            <span class="capitalize">{entry.data.type}</span>
+  
+  <main class="flex-1">
+    <article class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <header class="mb-4">
+          <div class="grid grid-cols-[1fr_auto] items-end gap-x-4 mb-2">
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-semibold font-serif text-text max-w-[68ch]">{entry.data.title}</h1>
+            <time class="text-xs sm:text-sm text-text-2">{entry.data.date}</time>
           </div>
         </header>
-
+        
         <Prose>
           <Content />
         </Prose>

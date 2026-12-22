@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import PageHeader from '../components/PageHeader.astro';
 import { getCollection } from 'astro:content';
 import { sortProjects } from '../utils/sort-posts';
 
@@ -14,17 +13,14 @@ const projects = sortProjects(allProjects);
 
 <BaseLayout title="Nishant Kumar Sagar | Projects" description="Projects I have built, with write-ups and source links.">
   <Header />
-
-  <main id="main" class="flex-1">
-    <section class="site-section">
-      <div class="site-container">
-        <PageHeader
-          title="Projects"
-          description="Things I have built, with write-ups, decisions and source links."
-        />
-
-        {projects.length > 0 ? (
-          <div class="border-t border-border">
+  
+  <main class="flex-1">
+    <section class="py-6 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+         <h1 class="text-xl sm:text-2xl font-semibold font-serif text-accent-text underline decoration-accent-text mb-4">Projects</h1>
+         
+         {projects.length > 0 ? (
+           <div>
             {projects.map((project) => (
               <ProjectCard
                 title={project.data.title}
@@ -37,7 +33,7 @@ const projects = sortProjects(allProjects);
             ))}
           </div>
         ) : (
-          <p class="font-serif text-[15px] leading-[1.7] text-text-2">No projects yet.</p>
+          <p class="text-text-2 text-sm sm:text-base">No projects yet.</p>
         )}
       </div>
     </section>

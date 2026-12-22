@@ -28,26 +28,7 @@ export default {
       },
     },
   },
-  plugins: [
-    require('@tailwindcss/typography')({
-      css: {
-        ul: {
-          paddingLeft: '1.25em',
-          listStylePosition: 'outside',
-        },
-        ol: {
-          paddingLeft: '1.75em',
-          listStylePosition: 'outside',
-        },
-        'ol > li': {
-          paddingLeft: '0.375em',
-        },
-        'ul > li': {
-          paddingLeft: '0.375em',
-        },
-      },
-    }),
-  ],
+  plugins: [require('@tailwindcss/typography')],
   corePlugins: {
     preflight: true,
   },

@@ -2,8 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Prose from '../components/Prose.astro';
 import { getCollection, render } from 'astro:content';
 
 const pages = await getCollection('pages');
@@ -20,14 +18,16 @@ const { Content } = await render(nowPage);
 <BaseLayout title={nowPage.data.title} description="What I am working on right now.">
   <Header />
 
-  <main id="main" class="flex-1">
-    <article class="site-section">
-      <div class="site-container">
-        <PageHeader title={nowPage.data.title} description={nowPage.data.excerpt} />
+  <main class="flex-1">
+    <article class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <header class="mb-4">
+          <h1 class="text-2xl sm:text-3xl font-semibold font-serif text-text max-w-[68ch]">{nowPage.data.title}</h1>
+        </header>
 
-        <Prose>
+        <div class="prose prose-sm sm:prose-base prose-gray dark:prose-invert prose-headings:font-serif prose-headings:font-semibold prose-p:font-serif prose-p:leading-[1.7] prose-li:font-serif prose-li:leading-[1.7] prose-blockquote:font-serif prose-a:text-accent-text hover:prose-a:underline prose-blockquote:border-l-4 prose-blockquote:border-accent prose-blockquote:pl-4 prose-blockquote:italic prose-code:bg-bg-2 dark:prose-code:bg-gray-800 prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-pre:bg-bg-2 dark:prose-pre:bg-gray-800 prose-pre:text-text max-w-[var(--measure)]">
           <Content />
-        </Prose>
+        </div>
       </div>
     </article>
   </main>

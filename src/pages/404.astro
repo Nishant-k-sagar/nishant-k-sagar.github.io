@@ -6,46 +6,20 @@ import Footer from '../components/Footer.astro';
 
 <BaseLayout title="Page not found" description="This page does not exist." noindex>
   <Header />
-
-  <main id="main" class="flex-1">
-    <section class="site-section">
-      <div class="site-container">
-        <p class="mb-3 font-mono text-sm text-accent-text">$ cd /this-page</p>
-        <h1 class="max-w-[var(--measure)] font-serif text-[2rem] font-semibold leading-[1.15] tracking-[-0.025em] text-text sm:text-[2.5rem]">
-          404: no such file or directory
-        </h1>
-        <p class="mt-4 max-w-[var(--measure)] font-serif text-[1.0625rem] leading-[1.75] text-text-2">
-          The page you asked for moved or never existed. Try one of these instead.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-2.5 font-sans text-[13px] font-medium">
-          <a
-            href="/"
-            class="inline-flex items-center rounded-full border border-border bg-surface px-4 py-2 text-text transition-colors hover:border-accent-text hover:text-accent-text"
-          >
-            Home
-          </a>
-          <a
-            href="/blog/"
-            class="inline-flex items-center rounded-full border border-border bg-surface px-4 py-2 text-text transition-colors hover:border-accent-text hover:text-accent-text"
-          >
-            Blog
-          </a>
-          <a
-            href="/projects/"
-            class="inline-flex items-center rounded-full border border-border bg-surface px-4 py-2 text-text transition-colors hover:border-accent-text hover:text-accent-text"
-          >
-            Projects
-          </a>
-          <a
-            href="/timeline/"
-            class="inline-flex items-center rounded-full border border-border bg-surface px-4 py-2 text-text transition-colors hover:border-accent-text hover:text-accent-text"
-          >
-            Timeline
-          </a>
-        </div>
+  <main class="flex-1">
+    <section class="py-12 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto">
+        <p class="font-mono text-sm text-accent-text mb-2">$ cd /this-page</p>
+        <h1 class="text-2xl sm:text-3xl font-semibold font-serif text-text mb-4">404: no such file or directory</h1>
+        <p class="font-serif text-base leading-[1.7] text-text-2 mb-6 max-w-[var(--measure)]">The page you asked for moved or never existed. Try one of these instead.</p>
+        <ul class="space-y-2 text-sm">
+          <li><a class="text-accent-text hover:underline" href="/">Home</a></li>
+          <li><a class="text-accent-text hover:underline" href="/blog">Blog</a></li>
+          <li><a class="text-accent-text hover:underline" href="/projects">Projects</a></li>
+          <li><a class="text-accent-text hover:underline" href="/timeline">Timeline</a></li>
+        </ul>
       </div>
     </section>
   </main>
-
   <Footer />
 </BaseLayout>
