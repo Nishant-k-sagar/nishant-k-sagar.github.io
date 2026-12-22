@@ -48,10 +48,10 @@ const imageUrl = new URL(image, Astro.site).href;
     <link rel="preload" href={literataLatinUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interLatinUrl} as="font" type="font/woff2" crossorigin />
 
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest?v=2" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)" />
 
@@ -257,10 +257,10 @@ const imageUrl = new URL(image, Astro.site).href;
   :root {
     color-scheme: light;
 
-    /* Backgrounds */
+    /* Backgrounds: pure white, hierarchy comes from borders and text. */
     --color-bg: #ffffff;
-    --color-bg-2: #f5f5f4;
-    --color-bg-3: #e7e5e4;
+    --color-bg-2: #ffffff;
+    --color-bg-3: #ffffff;
     --color-surface: #ffffff;
 
     /* Borders */
@@ -275,7 +275,7 @@ const imageUrl = new URL(image, Astro.site).href;
 
     /* Accent */
     --color-accent: #0d9488;
-    --color-accent-bg: #f0fdfa;
+    --color-accent-bg: #ffffff;
     --color-accent-text: #0f766e;
 
     /* Fonts */
