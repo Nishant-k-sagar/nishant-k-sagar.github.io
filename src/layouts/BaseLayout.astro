@@ -295,19 +295,18 @@ const imageUrl = new URL(image, Astro.site).href;
     --max-layout: 1100px;
     --max-prose: 700px;
     --max-toc: 220px;
-    /* Reading measure: nearly the content column width. Matches the max-w-5xl column and its
-       px-4/6/8 page padding, keeping a 32px inset so lines end just before the column edge.
-       Phones keep the full column width. */
+    /* Reading measure: the full content column width. Matches the max-w-5xl column
+       and its px-4/6/8 page padding at every breakpoint. */
     --measure: calc(100vw - 32px);
   }
   @media (min-width: 640px) {
     :root {
-      --measure: min(992px, calc(100vw - 80px));
+      --measure: min(1024px, calc(100vw - 48px));
     }
   }
   @media (min-width: 1024px) {
     :root {
-      --measure: min(992px, calc(100vw - 96px));
+      --measure: min(1024px, calc(100vw - 64px));
     }
   }
 
