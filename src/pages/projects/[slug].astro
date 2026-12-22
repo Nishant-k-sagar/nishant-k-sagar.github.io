@@ -5,7 +5,7 @@ import Footer from '../../components/Footer.astro';
 import TagBadge from '../../components/TagBadge.astro';
 import Prose from '../../components/Prose.astro';
 import RelatedItems from '../../components/RelatedItems.astro';
-import { formatDate } from '../../utils/format-date';
+import { formatDateShort } from '../../utils/format-date';
 import {
   buildTagNetwork,
   findRelatedItems,
@@ -59,7 +59,7 @@ const related = findRelatedItems(
   tagNetwork,
   3,
 );
-
+const hasLinks = Boolean(project.data.live || project.data.github);
 ---
 
 <BaseLayout
@@ -68,27 +68,56 @@ const related = findRelatedItems(
   type="article"
 >
   <Header />
-  
-  <main class="flex-1">
-    <article class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-5xl mx-auto">
-        <header class="mb-4">
-          <div class="grid grid-cols-[1fr_auto] items-end gap-x-4 mb-2">
-            <h1 class="text-xl sm:text-2xl lg:text-3xl font-semibold font-serif text-text max-w-[68ch]">{project.data.title}</h1>
-            <time class="text-xs sm:text-sm text-text-2">{formatDate(project.data.date)}</time>
-          </div>
-          
-          <div class="flex flex-wrap gap-2 mt-3 pl-0">
+
+  <main id="main" class="flex-1">
+    <article class="site-section">
+      <div class="site-container">
+        <header class="mb-8">
+          <div class="mb-4 flex flex-wrap gap-2">
             {project.data.tags.map((tag: string) => <TagBadge tag={tag} />)}
           </div>
+          <h1 class="max-w-[var(--measure)] font-serif text-[2rem] font-semibold leading-[1.15] tracking-[-0.025em] text-text sm:text-[2.5rem]">
+            {project.data.title}
+          </h1>
+          <div class="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-[13px] text-text-3">
+            <time datetime={project.data.date} class="font-medium text-text-2">{formatDateShort(project.data.date)}</time>
+            <span aria-hidden="true" class="text-border-2">/</span>
+            <span>Project</span>
+          </div>
+
+          {hasLinks && (
+            <div class="mt-6 flex flex-wrap items-center gap-3 font-sans text-sm font-medium">
+              {project.data.live && (
+                <a
+                  href={project.data.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full bg-accent-text px-4 py-2 text-bg transition-opacity hover:opacity-90"
+                >
+                  Live site
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              )}
+              {project.data.github && (
+                <a
+                  href={project.data.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-2 text-text transition-colors hover:border-accent-text hover:text-accent-text"
+                >
+                  Source
+                  <span aria-hidden="true">&nearr;</span>
+                </a>
+              )}
+            </div>
+          )}
         </header>
-        
+
         <Prose>
           <Content />
         </Prose>
 
         <RelatedItems items={related} />
-
       </div>
     </article>
   </main>

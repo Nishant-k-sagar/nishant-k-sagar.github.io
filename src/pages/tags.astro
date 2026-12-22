@@ -3,9 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TagChip from '../components/TagChip.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { getCollection } from 'astro:content';
 import { buildTagNetwork, type SourceItem } from '../utils/tags';
-import { formatDate } from '../utils/format-date';
+import { formatDateShort } from '../utils/format-date';
 
 const blog = await getCollection(
   'blog',
@@ -52,18 +53,21 @@ const hasMore = popularTags.length < network.tags.length;
 >
   <Header />
 
-  <main class="flex-1">
-    <section class="py-6 px-4 sm:px-6 lg:px-8">
-      <div id="top" class="max-w-5xl mx-auto scroll-mt-24">
-        <h1 class="text-xl sm:text-2xl font-semibold font-serif text-accent-text underline decoration-accent-text mb-4">Tags</h1>
+  <main id="main" class="flex-1">
+    <section id="top" class="site-section scroll-mt-24">
+      <div class="site-container">
+        <PageHeader
+          title="Tags"
+          description="Every tag on this site and the posts and projects connected to it."
+        />
 
-        <div class="mb-8">
+        <div class="mb-11">
           <nav aria-label="Tags" class="flex flex-wrap gap-2">
             {
               popularTags.map((tag) => (
                 <a
                   href={`#${tag.slug}`}
-                  class="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-medium leading-4 text-text-2 transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 font-sans text-xs font-medium leading-4 text-text-2 transition-colors hover:border-accent hover:bg-accent-bg hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {tag.label}
                   <span class="tabular-nums text-text-3">{tag.count}</span>
@@ -75,33 +79,36 @@ const hasMore = popularTags.length < network.tags.length;
           {hasMore && (
             <a
               href="/tags/all/"
-              class="mt-4 inline-flex items-center rounded-full border border-border px-3 py-1 text-xs font-medium leading-4 text-text-2 transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              class="mt-4 inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-accent-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              All tags
+              All tags A-Z
+              <span aria-hidden="true">&rarr;</span>
             </a>
           )}
         </div>
 
-        <div id="tag-groups" class="space-y-8">
+        <div id="tag-groups" class="space-y-12">
           {
             network.tags.map((tag) => (
               <section id={tag.slug} class="scroll-mt-24 border-t border-border pt-8">
-                <header class="mb-4">
-                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-2">
-                    <h2 class="text-lg sm:text-xl font-semibold font-serif text-text">
+                <header class="mb-5">
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h2 class="font-serif text-xl font-semibold tracking-[-0.015em] text-text sm:text-2xl">
                       {tag.label}
                     </h2>
-                    <span class="inline-flex items-center rounded-full border border-border px-2 py-0.5 text-[11px] font-medium tabular-nums text-text-3">
+                    <span class="font-sans text-xs text-text-3">
                       {tag.count} item{tag.count === 1 ? '' : 's'}
                     </span>
                   </div>
                   {tag.relatedTags.length > 0 && (
-                    <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-text-3">
-                      <span>related</span>
+                    <div class="mt-3 flex flex-wrap items-center gap-1.5">
+                      <span class="mr-1 font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-text-3">
+                        Related
+                      </span>
                       {tag.relatedTags.map((rel) => (
                         <a
                           href={`#${rel.slug}`}
-                          class="inline-flex items-center gap-1 rounded-full border border-border px-2 py-0.5 transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          class="inline-flex items-center gap-1.5 rounded-full bg-bg-2 px-2.5 py-1 font-sans text-[11px] font-medium leading-4 text-text-2 transition-colors hover:bg-accent-bg hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                         >
                           {rel.label}
                           <span class="tabular-nums text-text-3">{rel.weight}</span>
@@ -111,38 +118,49 @@ const hasMore = popularTags.length < network.tags.length;
                   )}
                 </header>
 
-                <ul class="space-y-3">
-                  {tag.items.map((item) => (
-                    <li class="group border-b border-border pb-3">
-                      <div class="mb-1 flex items-center gap-2 text-[10px] text-text-3">
-                        <span class="uppercase tracking-wide">
-                          {item.type === 'blog' ? 'Post' : 'Project'}
-                        </span>
-                        <time datetime={item.date}>{formatDate(item.date)}</time>
-                      </div>
-                      <a
-                        href={item.url}
-                        class="font-serif font-semibold text-sm sm:text-base text-text transition-colors hover:text-accent-text group-hover:underline"
-                      >
-                        {item.title}
-                      </a>
-                      <p class="mt-1 font-serif text-sm leading-[1.65] text-text-2 line-clamp-1">{item.excerpt}</p>
-                      <div class="mt-2 flex flex-wrap gap-2">
-                        {item.tags.map((slug) => (
-                          <TagChip tag={slug} small />
-                        ))}
-                      </div>
-                    </li>
-                  ))}
+                <ul class="divide-y divide-border">
+                  {tag.items.map((item) => {
+                    const otherTags = item.tags.filter((slug) => slug !== tag.slug);
+                    return (
+                      <li class="group py-5 first:pt-0">
+                        <div class="mb-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-[11px] font-medium uppercase tracking-[0.08em] text-text-3">
+                          <span>{item.type === 'blog' ? 'Post' : 'Project'}</span>
+                          <time datetime={item.date} class="tabular-nums">{formatDateShort(item.date)}</time>
+                        </div>
+                        <h3 class="max-w-[var(--measure)] font-serif text-[17px] font-semibold leading-snug tracking-[-0.01em] sm:text-lg">
+                          <a
+                            href={item.url}
+                            class="text-text transition-colors hover:text-accent-text group-hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
+                            {item.title}
+                          </a>
+                        </h3>
+                        <p class="mt-1 max-w-[var(--measure)] font-serif text-[15px] leading-[1.7] text-text-2 line-clamp-2">
+                          {item.excerpt}
+                        </p>
+                        {otherTags.length > 0 && (
+                          <div class="mt-2.5 flex flex-wrap gap-1.5">
+                            {otherTags.map((slug) => (
+                              <TagChip tag={slug} small />
+                            ))}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ul>
               </section>
             ))
           }
         </div>
 
-        <div class="mt-8 pt-6 border-t border-border flex flex-wrap gap-x-4 gap-y-2">
-          <a href="#top" class="text-sm font-medium text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">&uarr; Back to top</a>
-          <a href="/tags/all/" class="text-sm font-medium text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">All tags A-Z &rarr;</a>
+        <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 font-sans text-[13px] font-medium">
+          <a href="#top" class="text-text-2 transition-colors hover:text-accent-text">
+            &uarr; Back to top
+          </a>
+          <a href="/tags/all/" class="text-accent-text underline-offset-4 hover:underline">
+            All tags A-Z &rarr;
+          </a>
         </div>
       </div>
     </section>
