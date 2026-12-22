@@ -5,9 +5,6 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/inter/latin-700.css';
 import '@fontsource-variable/literata/index.css';
-import '@fontsource-variable/literata/wght-italic.css';
-import '@fontsource/jetbrains-mono/latin-400.css';
-import '@fontsource/jetbrains-mono/latin-500.css';
 import literataLatinUrl from '@fontsource-variable/literata/files/literata-latin-wght-normal.woff2?url';
 import interLatinUrl from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 
@@ -53,7 +50,7 @@ const imageUrl = new URL(image, Astro.site).href;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#101413" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)" />
 
     <link rel="alternate" type="application/rss+xml" title="Nishant Kumar Sagar" href="/rss.xml" />
     <link rel="alternate" type="application/feed+json" title="Nishant Kumar Sagar" href="/feed.json" />
@@ -135,7 +132,6 @@ const imageUrl = new URL(image, Astro.site).href;
             '--color-accent: ' + hsl(a, accentSat, p.accentL) + ';',
             '--color-accent-text: ' + hsl(a, accentSat, clamp(p.accentL - 4, 0, 100)) + ';',
             '--color-accent-bg: ' + hsl(a, clamp(accentSat * 0.35, 0, 40), 94) + ';',
-            '--color-prose: ' + hsl(ink, inkSat, clamp(p.inkL + 17, 0, 100)) + ';',
             '}',
             '.dark[data-palette="custom"] {',
             '--color-bg: ' + hsl(h, s, dark) + ';',
@@ -150,7 +146,6 @@ const imageUrl = new URL(image, Astro.site).href;
             '--color-accent: ' + hsl(a, accentSat, p.accentLD) + ';',
             '--color-accent-text: ' + hsl(a, accentSat, clamp(p.accentLD - 12, 0, 100)) + ';',
             '--color-accent-bg: ' + hsl(a, clamp(accentSat * 0.6, 0, 60), 14) + ';',
-            '--color-prose: ' + hsl(ink, inkSat, clamp(p.inkLD - 14, 0, 100)) + ';',
             '}'
           ].join('\n')
         }
@@ -243,11 +238,7 @@ const imageUrl = new URL(image, Astro.site).href;
       })();
     </script>
   </head>
-  <body class="bg-bg text-text font-serif min-h-screen flex flex-col antialiased">
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:border focus:border-border-2 focus:bg-surface focus:px-4 focus:py-2 focus:font-sans focus:text-sm focus:font-medium focus:text-text focus:shadow-lg"
-    >Skip to content</a>
+  <body class="bg-bg text-text font-sans min-h-screen flex flex-col">
     <div id="bg-procedural" class="bg-procedural" aria-hidden="true"></div>
     <slot />
   </body>
@@ -255,27 +246,25 @@ const imageUrl = new URL(image, Astro.site).href;
 
 <style is:global>
   :root {
-    color-scheme: light;
-
     /* Backgrounds */
     --color-bg: #ffffff;
-    --color-bg-2: #f6f5f2;
-    --color-bg-3: #ebe9e4;
+    --color-bg-2: #f5f5f4;
+    --color-bg-3: #e7e5e4;
     --color-surface: #ffffff;
 
     /* Borders */
-    --color-border: #e4e1db;
-    --color-border-2: #c7c2b9;
+    --color-border: #d6d3d1;
+    --color-border-2: #a8a29e;
 
     /* Text */
-    --color-text: #171512;
-    --color-text-2: #4c4842;
-    --color-text-3: #6c665e;
-    --color-prose: #2f2c27;
+    --color-text: #181513;
+    --color-text-2: #4e4a45;
+    --color-text-3: #625c57;
+    --color-prose: #302d2a;
 
     /* Accent */
-    --color-accent: #0f766e;
-    --color-accent-bg: #effbf8;
+    --color-accent: #0d9488;
+    --color-accent-bg: #f0fdfa;
     --color-accent-text: #0f766e;
 
     /* Fonts */
@@ -283,29 +272,62 @@ const imageUrl = new URL(image, Astro.site).href;
     --font-sans: 'Inter', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
 
-    /* Reading measure: roughly 70 characters at the body size. */
-    --measure: 42rem;
+    /* Spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 9999px;
+
+    /* Layout */
+    --max-layout: 1100px;
+    --max-prose: 700px;
+    --max-toc: 220px;
+    /* Reading measure: nearly the content column width. Matches the max-w-5xl column and its
+       px-4/6/8 page padding, keeping a 32px inset so lines end just before the column edge.
+       Phones keep the full column width. */
+    --measure: calc(100vw - 32px);
+  }
+  @media (min-width: 640px) {
+    :root {
+      --measure: min(992px, calc(100vw - 80px));
+    }
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --measure: min(992px, calc(100vw - 96px));
+    }
   }
 
   .dark {
-    color-scheme: dark;
+    --color-bg: #111713;
+    --color-bg-2: #1a1a1d;
+    --color-bg-3: #27272b;
+    --color-surface: #1a1a1d;
 
-    --color-bg: #101413;
-    --color-bg-2: #161b19;
-    --color-bg-3: #212825;
-    --color-surface: #161b19;
+    --color-border: #27272b;
+    --color-border-2: #3a3a3f;
 
-    --color-border: #262e2b;
-    --color-border-2: #3a4541;
+    --color-text: #f8f8f8;
+    --color-text-2: #b8b8bc;
+    --color-text-3: #9a9aa3;
+    --color-prose: #d1d5db;
 
-    --color-text: #f4f6f4;
-    --color-text-2: #b7bfba;
-    --color-text-3: #8d9691;
-    --color-prose: #d3dad6;
-
-    --color-accent: #5eead4;
-    --color-accent-bg: #0d2b26;
-    --color-accent-text: #5eead4;
+    --color-accent: #6ee7b7;
+    --color-accent-bg: #064e3b;
+    --color-accent-text: #34d399;
   }
 
   * {
@@ -313,35 +335,45 @@ const imageUrl = new URL(image, Astro.site).href;
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
-    -webkit-text-size-adjust: 100%;
+    hyphens: auto;
     overflow-wrap: break-word;
+    word-wrap: break-word;
+    -webkit-hyphens: auto;
+    -moz-hyphens: auto;
   }
   body {
     font-family: var(--font-serif);
-    font-optical-sizing: auto;
+    font-size-adjust: 0.51;
+    text-wrap: pretty;
   }
-  p {
+  p, li, blockquote {
+    max-width: var(--measure);
     text-wrap: pretty;
     overflow-wrap: break-word;
+    word-break: break-word;
+    hyphens: auto;
+    line-break: strict;
+    font-size: 1.0625rem;
+    line-height: 1.65;
   }
   h1, h2, h3, h4, h5, h6 {
     text-wrap: balance;
     overflow-wrap: break-word;
-    font-family: var(--font-serif);
+    hyphens: none;
   }
   pre code {
     text-wrap: nowrap;
     overflow-x: auto;
+    hyphens: none;
   }
-  input, select, textarea {
+  h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-sans);
   }
-  code, kbd, samp, pre {
-    font-family: var(--font-mono);
+  button, input, select, textarea {
+    font-family: var(--font-sans);
   }
   a {
-    transition: color 0.15s ease;
+    transition: color 0.2s ease;
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);

@@ -1,5 +1,5 @@
 ---
-import { formatDateShort } from "../utils/format-date";
+import { formatDate } from "../utils/format-date";
 import { getPostUrl } from "../utils/urls";
 import TagChip from "./TagChip.astro";
 
@@ -14,38 +14,36 @@ interface Props {
 
 const { title, excerpt, slug, date, tags, postNumber } = Astro.props;
 
-const formattedDate = formatDateShort(date);
+const formattedDate = formatDate(date);
 ---
 
-<article class='group border-b border-border py-5 sm:py-6'>
-	<div
-		class='mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-2 font-sans text-xs text-text-3'>
-		<time
-			datetime={date}
-			class='font-medium uppercase tracking-[0.08em] tabular-nums'>
-			{formattedDate}
-		</time>
-		{
-			postNumber && (
-				<>
-					<span aria-hidden='true' class='text-border-2'>/</span>
-					<span class='font-mono text-[11px] font-medium text-accent-text'>
-						#{postNumber}
-					</span>
-				</>
-			)
-		}
-		<span class='ml-auto flex flex-wrap items-center gap-1.5'>
-			{tags.map((tag) => <TagChip tag={tag} />)}
+<article
+	class='group border-b border-border dark:border-dark-border-2 py-4 hover:border-border-2 dark:hover:border-dark-border-2 transition-colors'>
+	<div class='flex items-center justify-between mb-1'>
+		<time class='text-[11px] text-text-3 dark:text-dark-text-3'
+			>{formattedDate}</time
+		>
+		<span class='flex items-center gap-1.5 flex-wrap'>
+			{
+				tags.map((tag) => (
+					<TagChip tag={tag} />
+				))
+			}
 		</span>
 	</div>
-
 	<h2
-		class='font-serif text-lg font-semibold leading-snug tracking-[-0.01em] text-text transition-colors group-hover:text-accent-text sm:text-[1.375rem]'>
-		<a href={getPostUrl(slug)}>{title}</a>
+		class='text-sm sm:text-base font-semibold font-serif mb-1.5 group-hover:text-accent-text transition-colors leading-snug flex items-center gap-2'>
+		{
+			postNumber && (
+				<span class='text-accent-text text-xs font-mono'>#{postNumber}</span>
+			)
+		}
+		<a href={getPostUrl(slug)} class='truncate hover:underline decoration-1 underline-offset-4'>
+			{title}
+		</a>
 	</h2>
-
-	<p class='mt-1.5 max-w-[var(--measure)] font-serif text-[15px] leading-[1.7] text-text-2 line-clamp-2'>
+	<p
+		class='font-serif text-text-2 dark:text-dark-text-2 text-sm leading-[1.65] mb-0 line-clamp-1'>
 		{excerpt}
 	</p>
 </article>

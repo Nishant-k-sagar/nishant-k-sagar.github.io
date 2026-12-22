@@ -233,15 +233,9 @@ portfolio/
     components/
       Header.astro
       Footer.astro
-      BackgroundPicker.astro      ← theme/palette picker panel
-      PageHeader.astro            ← shared page title + description block
-      SectionHeading.astro        ← section title with optional link
       BlogCard.astro              ← article preview card in listings
-      ProjectCard.astro           ← project card in listings
-      ExperienceItem.astro        ← experience row on the home page
-      RelatedItems.astro          ← tag-based related posts and projects
+      ProjectCard.astro           ← project card in grid
       TagBadge.astro              ← pill tag with link
-      TagChip.astro               ← compact tag link
       SocialIcon.astro            ← social links
       ReadingTime.astro           ← word count / 200
       Prose.astro                 ← shared article body wrapper

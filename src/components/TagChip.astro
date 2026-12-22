@@ -15,8 +15,8 @@ const label = labelForTag(slug) || tag;
 <a
   href={getTagUrl(tag)}
   class:list={[
-    'inline-flex items-center whitespace-nowrap rounded-full border border-border bg-bg font-sans font-medium leading-none text-text-2 transition-colors hover:border-accent hover:bg-accent-bg hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-    small ? 'px-2 py-0.5 text-[10.5px]' : 'px-2.5 py-1 text-[11px]',
+    'inline-flex items-center whitespace-nowrap rounded-full border border-border font-medium leading-none text-text-2 transition-colors hover:border-accent hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+    small ? 'px-1.5 py-1 text-[10px]' : 'px-2 py-1 text-[11px] sm:text-xs',
   ]}
 >
   {label}
