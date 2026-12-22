@@ -105,7 +105,7 @@ const jsonLd = {
 
   <main id="main" class="flex-1">
     <article class="site-section">
-      <div class="site-container">
+      <div class="site-container post-container">
         <header class="mb-8">
           <div class="mb-4 flex flex-wrap gap-2">
             {post.data.tags.map((tag: string) => <TagBadge tag={tag} />)}
@@ -203,3 +203,10 @@ const jsonLd = {
 
   <Footer />
 </BaseLayout>
+
+<style>
+  /* Blog text spans the full content column, matching the white content strip. */
+  .post-container {
+    --measure: 100%;
+  }
+</style>
