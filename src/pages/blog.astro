@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BlogCard from '../components/BlogCard.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { getCollection } from 'astro:content';
 import { sortPosts } from '../utils/sort-posts';
 
@@ -24,33 +25,40 @@ const showYears = groups.length > 1;
 <BaseLayout title="Nishant Kumar Sagar | Blogs" description="Articles on web development, tooling and workflow.">
   <Header />
 
-  <main class="flex-1">
-    <section class="py-6 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-5xl mx-auto">
-        <h1 class="text-xl sm:text-2xl font-semibold font-serif text-accent-text underline decoration-accent-text mb-4">Blog</h1>
+  <main id="main" class="flex-1">
+    <section class="site-section">
+      <div class="site-container">
+        <PageHeader
+          title="Blog"
+          description="Notes on web development, tooling, systems and the craft of building software."
+        />
 
         {posts.length > 0 ? (
-          <div>
+          <div class="space-y-10">
             {groups.map((group) => (
-              <section>
+              <section aria-label={showYears ? group.year : undefined}>
                 {showYears && (
-                  <h2 class="text-sm font-semibold font-sans text-text-2 mt-8 mb-2 first:mt-0">{group.year}</h2>
+                  <h2 class="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-text-3">
+                    {group.year}
+                  </h2>
                 )}
-                {group.posts.map((post) => (
-                  <BlogCard
-                    title={post.data.title}
-                    excerpt={post.data.excerpt}
-                    slug={post.id}
-                    date={post.data.date}
-                    tags={post.data.tags}
-                    postNumber={post.postNumber}
-                  />
-                ))}
+                <div class="border-t border-border">
+                  {group.posts.map((post) => (
+                    <BlogCard
+                      title={post.data.title}
+                      excerpt={post.data.excerpt}
+                      slug={post.id}
+                      date={post.data.date}
+                      tags={post.data.tags}
+                      postNumber={post.postNumber}
+                    />
+                  ))}
+                </div>
               </section>
             ))}
           </div>
         ) : (
-          <p class="text-text-2 text-sm sm:text-base">No blog posts yet.</p>
+          <p class="font-serif text-[15px] leading-[1.7] text-text-2">No blog posts yet.</p>
         )}
       </div>
     </section>

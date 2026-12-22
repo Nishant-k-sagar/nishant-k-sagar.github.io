@@ -6,7 +6,7 @@ import TagBadge from '../../components/TagBadge.astro';
 import Prose from '../../components/Prose.astro';
 import ReadingTime from '../../components/ReadingTime.astro';
 import RelatedItems from '../../components/RelatedItems.astro';
-import { formatDate } from '../../utils/format-date';
+import { formatDateShort } from '../../utils/format-date';
 import { sortPosts } from '../../utils/sort-posts';
 import { getPostUrl } from '../../utils/urls';
 import {
@@ -102,32 +102,59 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <Header />
-  
-  <main class="flex-1">
-    <article class="py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-5xl mx-auto">
-        <header class="mb-4">
-          <div class="flex flex-wrap gap-2 mb-3">
+
+  <main id="main" class="flex-1">
+    <article class="site-section">
+      <div class="site-container">
+        <header class="mb-8">
+          <div class="mb-4 flex flex-wrap gap-2">
             {post.data.tags.map((tag: string) => <TagBadge tag={tag} />)}
           </div>
-          <h1 class="text-xl sm:text-2xl lg:text-3xl font-semibold font-serif text-text max-w-[var(--measure)] mb-2">{post.data.title}</h1>
-          <div class="text-xs sm:text-sm text-text-2">
-            <time datetime={post.data.date}>{formatDate(post.data.date)}</time>
-            <span aria-hidden="true"> &middot; </span>
+          <h1 class="max-w-[var(--measure)] font-serif text-[2rem] font-semibold leading-[1.15] tracking-[-0.025em] text-text sm:text-[2.5rem]">
+            {post.data.title}
+          </h1>
+          <div class="mt-5 flex flex-wrap items-center gap-x-0 font-sans text-[13px] text-text-3">
+            <time datetime={post.data.date} class="font-medium text-text-2">{formatDateShort(post.data.date)}</time>
+            <span aria-hidden="true" class="mx-2.5 text-border-2">/</span>
             <ReadingTime content={post.body ?? ''} />
             {updated && (
-              <div class="text-text-3">Updated <time datetime={updated}>{formatDate(updated)}</time></div>
+              <>
+                <span aria-hidden="true" class="mx-2.5 text-border-2">/</span>
+                <span>Updated <time datetime={updated}>{formatDateShort(updated)}</time></span>
+              </>
             )}
           </div>
         </header>
-        
+
         {showToc && (
-          <details class="mb-6 rounded-lg border border-border bg-surface px-4 py-3 text-sm">
-            <summary class="cursor-pointer font-sans font-semibold text-text">On this page</summary>
-            <ol class="mt-2 mb-0 list-none space-y-1 p-0">
+          <details class="group mb-9 max-w-[var(--measure)] rounded-2xl border border-border bg-bg-2">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-text-2 transition-colors hover:text-text [&::-webkit-details-marker]:hidden">
+              On this page
+              <svg
+                class="h-4 w-4 text-text-3 transition-transform duration-200 group-open:rotate-180"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <ol class="space-y-2 border-t border-border px-5 py-4">
               {tocItems.map((h) => (
                 <li class:list={[h.depth === 3 && 'pl-4']}>
-                  <a href={`#${h.slug}`} class="text-text-2 hover:text-accent-text transition-colors">{h.text}</a>
+                  <a
+                    href={`#${h.slug}`}
+                    class:list={[
+                      'block font-sans leading-relaxed text-text-2 transition-colors hover:text-accent-text',
+                      h.depth === 3 ? 'text-[13px] text-text-3' : 'text-sm',
+                    ]}
+                  >
+                    {h.text}
+                  </a>
                 </li>
               ))}
             </ol>
@@ -141,22 +168,28 @@ const jsonLd = {
         <RelatedItems items={related} />
 
         {(prev || next) && (
-          <nav aria-label="More posts" class="mt-6 pt-6 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <nav aria-label="More posts" class="mt-12 grid max-w-[var(--measure)] grid-cols-1 gap-4 border-t border-border pt-8 sm:grid-cols-2">
             <div>
               {prev && (
-                <a href={getPostUrl(prev.id)} class="group block">
-                  <span class="mb-1 block text-[10px] font-medium uppercase tracking-wider text-text-3">Previous</span>
-                  <span class="font-serif text-sm sm:text-base font-semibold leading-snug text-text transition-colors group-hover:text-accent-text group-hover:underline decoration-1 underline-offset-4">
+                <a href={getPostUrl(prev.id)} class="group block h-full rounded-xl border border-border bg-surface p-5 transition-colors hover:border-border-2 hover:shadow-sm">
+                  <span class="mb-1.5 flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-text-3">
+                    <span aria-hidden="true" class="transition-transform group-hover:-translate-x-0.5">&larr;</span>
+                    Previous
+                  </span>
+                  <span class="font-serif text-[17px] font-semibold leading-snug text-text transition-colors group-hover:text-accent-text">
                     {prev.title}
                   </span>
                 </a>
               )}
             </div>
-            <div class="sm:text-right">
+            <div>
               {next && (
-                <a href={getPostUrl(next.id)} class="group block">
-                  <span class="mb-1 block text-[10px] font-medium uppercase tracking-wider text-text-3">Next</span>
-                  <span class="font-serif text-sm sm:text-base font-semibold leading-snug text-text transition-colors group-hover:text-accent-text group-hover:underline decoration-1 underline-offset-4">
+                <a href={getPostUrl(next.id)} class="group block h-full rounded-xl border border-border bg-surface p-5 transition-colors hover:border-border-2 hover:shadow-sm sm:text-right">
+                  <span class="mb-1.5 flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-text-3 sm:justify-end">
+                    Next
+                    <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                  </span>
+                  <span class="font-serif text-[17px] font-semibold leading-snug text-text transition-colors group-hover:text-accent-text">
                     {next.title}
                   </span>
                 </a>
