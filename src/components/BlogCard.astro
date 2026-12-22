@@ -19,13 +19,13 @@ const formattedDate = formatDateShort(date);
 
 <article class='group border-b border-border py-5 sm:py-6'>
 	<div
-		class='mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-2 font-sans text-xs text-text-3'>
+		class='mb-2 flex items-start gap-x-2.5 gap-y-2 font-sans text-xs text-text-3 sm:items-center'>
 		<time
 			datetime={date}
-			class='font-medium uppercase tracking-[0.08em] tabular-nums'>
+			class='shrink-0 pt-[3px] font-medium uppercase tracking-[0.08em] tabular-nums sm:pt-0'>
 			{formattedDate}
 		</time>
-		<span class='flex w-full flex-wrap items-center gap-1.5 sm:ml-auto sm:w-auto'>
+		<span class='flex min-w-0 flex-1 flex-wrap items-center gap-1.5 sm:justify-end'>
 			{tags.map((tag) => <TagChip tag={tag} />)}
 		</span>
 	</div>
