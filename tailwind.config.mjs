@@ -195,9 +195,6 @@ export default {
         },
       },
     }),
-        },
-      },
-    }),
   ],
   corePlugins: {
     preflight: true,
