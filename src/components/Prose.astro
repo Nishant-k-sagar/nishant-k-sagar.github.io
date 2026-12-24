@@ -22,33 +22,63 @@ const { wrapCode = false } = Astro.props;
     'pre[data-language="mermaid"], pre > code.language-mermaid',
   );
   if (blocks.length > 0) {
-    import('mermaid').then(async ({ default: mermaid }) => {
-      const dark = document.documentElement.classList.contains('dark');
-      mermaid.initialize({
-        startOnLoad: false,
-        securityLevel: 'strict',
-        theme: dark ? 'dark' : 'default',
-        // Mermaid 12 defaults to the ELK layout and the new "neo" look.
-        // Pin the Mermaid 11 behavior so existing diagrams keep their output.
-        layout: 'dagre',
-        look: 'classic',
-      });
-      let n = 0;
+    import('mermaid').then(({ default: mermaid }) => {
+      const root = document.documentElement;
+      const items: {
+        source: string;
+        figure: HTMLElement | null;
+        pre: HTMLElement;
+      }[] = [];
       for (const block of blocks) {
         const pre = block.tagName === 'PRE' ? block : block.parentElement;
-        if (!pre) continue;
-        const id = `mermaid-${n++}`;
-        try {
-          const { svg } = await mermaid.render(id, block.textContent ?? '');
-          const figure = document.createElement('div');
-          figure.className = 'mermaid-diagram my-6 overflow-x-auto text-center';
-          figure.innerHTML = svg;
-          pre.replaceWith(figure);
-        } catch {
-          // Invalid diagram: leave the code block so the mistake is visible.
-          document.getElementById(`d${id}`)?.remove();
+        if (!pre || items.some((item) => item.pre === pre)) continue;
+        items.push({ source: block.textContent ?? '', figure: null, pre });
+      }
+      if (items.length === 0) return;
+
+      let counter = 0;
+      let lastDark: boolean | null = null;
+      let queue: Promise<void> = Promise.resolve();
+
+      async function renderAll(): Promise<void> {
+        const dark = root.classList.contains('dark');
+        if (dark === lastDark) return;
+        lastDark = dark;
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: dark ? 'dark' : 'default',
+          // Mermaid 12 defaults to the ELK layout and the new "neo" look.
+          // Pin the Mermaid 11 behavior so existing diagrams keep their output.
+          layout: 'dagre',
+          look: 'classic',
+        });
+        for (const item of items) {
+          const id = `mermaid-${counter++}`;
+          try {
+            const { svg } = await mermaid.render(id, item.source);
+            if (!item.figure) {
+              const figure = document.createElement('div');
+              figure.className = 'mermaid-diagram my-6 overflow-x-auto text-center';
+              item.figure = figure;
+              item.pre.replaceWith(figure);
+            }
+            item.figure.innerHTML = svg;
+          } catch {
+            // Invalid diagram: leave the code block so the mistake is visible.
+            document.getElementById(`d${id}`)?.remove();
+          }
         }
       }
+
+      function scheduleRender(): void {
+        queue = queue.then(() => renderAll()).catch(() => {});
+      }
+
+      scheduleRender();
+      // Mermaid bakes its theme colors into the SVG, so redraw when the theme flips.
+      const observer = new MutationObserver(scheduleRender);
+      observer.observe(root, { attributes: true, attributeFilter: ['class'] });
     });
   }
 </script>
