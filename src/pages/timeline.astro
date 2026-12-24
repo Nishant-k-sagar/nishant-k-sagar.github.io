@@ -70,7 +70,8 @@ function entryHref(entry: TimelineEntry): string {
             role="tab"
             aria-selected="true"
             aria-controls="main-timeline-section"
-            class="rounded-full px-4 py-1.5 text-[13px] font-medium text-text-2 transition-colors hover:text-text aria-selected:bg-surface aria-selected:text-text aria-selected:shadow-sm dark:aria-selected:bg-bg-3"
+            tabindex="0"
+            class="rounded-full px-4 py-1.5 text-[13px] font-medium text-text-2 transition-colors hover:text-text aria-selected:bg-text aria-selected:text-bg"
           >
             Timeline
           </button>
@@ -80,7 +81,8 @@ function entryHref(entry: TimelineEntry): string {
             role="tab"
             aria-selected="false"
             aria-controls="experience-timeline-section"
-            class="rounded-full px-4 py-1.5 text-[13px] font-medium text-text-2 transition-colors hover:text-text aria-selected:bg-surface aria-selected:text-text aria-selected:shadow-sm dark:aria-selected:bg-bg-3"
+            tabindex="-1"
+            class="rounded-full px-4 py-1.5 text-[13px] font-medium text-text-2 transition-colors hover:text-text aria-selected:bg-text aria-selected:text-bg"
           >
             Experience timeline
           </button>
@@ -91,7 +93,7 @@ function entryHref(entry: TimelineEntry): string {
           id="main-timeline-section"
           role="tabpanel"
           aria-labelledby="main-timeline-tab"
-          class="relative hidden"
+          class="relative"
         >
           <span
             aria-hidden="true"
@@ -208,6 +210,8 @@ function entryHref(entry: TimelineEntry): string {
         experienceSection!.classList.toggle('hidden', isMain);
         mainTab!.setAttribute('aria-selected', String(isMain));
         experienceTab!.setAttribute('aria-selected', String(!isMain));
+        mainTab!.tabIndex = isMain ? 0 : -1;
+        experienceTab!.tabIndex = isMain ? -1 : 0;
         if (persist) {
           try {
             localStorage.setItem(STORAGE_KEY, which);
@@ -226,8 +230,28 @@ function entryHref(entry: TimelineEntry): string {
 
       show(saved === 'experience' ? 'experience' : 'main', false);
 
+      function selectTab(tab: HTMLElement): void {
+        show(tab === experienceTab ? 'experience' : 'main', true);
+        tab.focus();
+      }
+
       mainTab.addEventListener('click', () => show('main', true));
       experienceTab.addEventListener('click', () => show('experience', true));
+
+      const tabs: HTMLElement[] = [mainTab, experienceTab];
+      function onTabKeydown(event: KeyboardEvent): void {
+        const from = event.currentTarget === experienceTab ? 1 : 0;
+        let to = -1;
+        if (event.key === 'ArrowRight') to = (from + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') to = (from - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') to = 0;
+        else if (event.key === 'End') to = tabs.length - 1;
+        if (to < 0) return;
+        event.preventDefault();
+        selectTab(tabs[to]);
+      }
+      mainTab.addEventListener('keydown', onTabKeydown);
+      experienceTab.addEventListener('keydown', onTabKeydown);
     })();
   </script>
 
