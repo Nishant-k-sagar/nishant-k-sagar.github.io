@@ -81,78 +81,153 @@ const imageUrl = new URL(image, Astro.site).href;
         <script is:inline>
       (function () {
         var STORAGE_KEY = 'ns:palette'
-        var DEFAULTS = { bgHue: 156, bgSat: 0, lightBg: 100, darkBg: 8, accentHue: 156, accentSat: 65, accentL: 30, accentLD: 72, inkHue: 156, inkSat: 8, inkL: 10, inkLD: 97, bgStyle: 'off' }
+        var DEFAULTS = {
+          bgHue: 24,
+          bgSat: 12.7,
+          lightBg: 100,
+          darkBg: 7.8,
+          bgHueD: 140,
+          bgSatD: 15,
+          accentHue: 174.7,
+          accentSat: 83.9,
+          accentL: 31.6,
+          accentLD: 66.9,
+          accentHueD: 156.2,
+          accentSatD: 71.6,
+          inkHue: 24,
+          inkSat: 11.6,
+          inkL: 8.4,
+          inkLD: 97.3,
+          inkHueD: 0,
+          inkSatD: 0,
+          bgStyle: 'off',
+        }
+        window.__paletteDefaults = DEFAULTS
 
         function finite(value, fallback) { var n = Number(value); return Number.isFinite(n) ? n : fallback }
         function clamp(value, min, max) { return Math.min(max, Math.max(min, value)) }
-        function wrapHue(value, fallback) { return ((clamp(finite(value, fallback || DEFAULTS.bgHue), -3600, 3600) % 360) + 360) % 360 }
+        function wrapHue(value, fallback) {
+          var f = fallback === undefined ? DEFAULTS.bgHue : fallback
+          var n = finite(value, f)
+          if (n >= 0 && n < 360) return n
+          var wrapped = ((clamp(n, -3600, 3600) % 360) + 360) % 360
+          return Math.round(wrapped * 1e6) / 1e6
+        }
         function part(p, key, fallback, min, max) { return clamp(finite(p[key], fallback), min, max) }
         function normalize(p) {
           p = p || {}
+          var bgHue = wrapHue(p.bgHue, DEFAULTS.bgHue)
+          var bgSat = part(p, 'bgSat', DEFAULTS.bgSat, 0, 100)
+          var accentHue = wrapHue(p.accentHue, DEFAULTS.accentHue)
+          var accentSat = part(p, 'accentSat', DEFAULTS.accentSat, 0, 100)
+          var inkHue = wrapHue(p.inkHue, DEFAULTS.inkHue)
+          var inkSat = part(p, 'inkSat', DEFAULTS.inkSat, 0, 100)
           return {
-            bgHue: wrapHue(p.bgHue, DEFAULTS.bgHue),
-            bgSat: part(p, 'bgSat', DEFAULTS.bgSat, 0, 100),
+            bgHue: bgHue,
+            bgSat: bgSat,
             lightBg: part(p, 'lightBg', DEFAULTS.lightBg, 0, 100),
             darkBg: part(p, 'darkBg', DEFAULTS.darkBg, 0, 100),
-            accentHue: wrapHue(p.accentHue, DEFAULTS.accentHue),
-            accentSat: part(p, 'accentSat', DEFAULTS.accentSat, 0, 100),
+            bgHueD: wrapHue(p.bgHueD, bgHue),
+            bgSatD: part(p, 'bgSatD', bgSat, 0, 100),
+            accentHue: accentHue,
+            accentSat: accentSat,
             accentL: part(p, 'accentL', DEFAULTS.accentL, 0, 100),
             accentLD: part(p, 'accentLD', DEFAULTS.accentLD, 0, 100),
-            inkHue: wrapHue(p.inkHue, DEFAULTS.inkHue),
-            inkSat: part(p, 'inkSat', DEFAULTS.inkSat, 0, 100),
+            accentHueD: wrapHue(p.accentHueD, accentHue),
+            accentSatD: part(p, 'accentSatD', accentSat, 0, 100),
+            inkHue: inkHue,
+            inkSat: inkSat,
             inkL: part(p, 'inkL', DEFAULTS.inkL, 0, 100),
             inkLD: part(p, 'inkLD', DEFAULTS.inkLD, 0, 100),
-            bgStyle: p && (p.bgStyle === 'procedural' ? 'procedural' : 'off'),
+            inkHueD: wrapHue(p.inkHueD, inkHue),
+            inkSatD: part(p, 'inkSatD', inkSat, 0, 100),
+            bgStyle: p && p.bgStyle === 'procedural' ? 'procedural' : 'off',
           }
         }
         function hsl(h, s, l) { return 'hsl(' + Math.round(h * 10) / 10 + ', ' + Math.round(s * 10) / 10 + '%, ' + Math.round(l * 10) / 10 + '%)' }
         // Shift lightness away from a base: toward the darker side when the base is light, else toward the lighter side.
         function shade(l, amount) { return clamp(l > 50 ? l - amount : l + amount, 0, 100) }
+        function samePalette(a, b) {
+          for (var key in DEFAULTS) {
+            if (a[key] !== b[key]) return false
+          }
+          return true
+        }
         function build(p) {
-          var h = p.bgHue
-          var s = p.bgSat
-          var light = p.lightBg
-          var dark = p.darkBg
-          var a = p.accentHue
-          var accentSat = p.accentSat
-          var ink = p.inkHue
-          var inkSat = p.inkSat
-          var bg2Sat = clamp(s - 15, 0, 100)
-          var bg3Sat = clamp(s - 20, 0, 100)
-          var surfaceSat = clamp(s * 0.45, 0, 100)
-          var borderSat = clamp(s * 0.45, 0, 100)
-          return [
-            ':root[data-palette="custom"] {',
-            '--color-bg: ' + hsl(h, s, light) + ';',
-            '--color-bg-2: ' + hsl(h, bg2Sat, shade(light, 6)) + ';',
-            '--color-bg-3: ' + hsl(h, bg3Sat, shade(light, 12)) + ';',
-            '--color-surface: ' + hsl(h, surfaceSat, clamp(light > 50 ? light + 3 : light - 3, 0, 100)) + ';',
-            '--color-border: ' + hsl(h, borderSat, shade(light, 14)) + ';',
-            '--color-border-2: ' + hsl(h, borderSat, shade(light, 34)) + ';',
-            '--color-text: ' + hsl(ink, inkSat, p.inkL) + ';',
-            '--color-text-2: ' + hsl(ink, inkSat, clamp(p.inkL + 18, 0, 100)) + ';',
-            '--color-text-3: ' + hsl(ink, inkSat, clamp(p.inkL + 32, 0, 100)) + ';',
-            '--color-accent: ' + hsl(a, accentSat, p.accentL) + ';',
-            '--color-accent-text: ' + hsl(a, accentSat, clamp(p.accentL - 4, 0, 100)) + ';',
-            '--color-accent-bg: ' + hsl(a, clamp(accentSat * 0.35, 0, 40), 94) + ';',
-            '--color-prose: ' + hsl(ink, inkSat, clamp(p.inkL + 17, 0, 100)) + ';',
-            '}',
-            '.dark[data-palette="custom"] {',
-            '--color-bg: ' + hsl(h, s, dark) + ';',
-            '--color-bg-2: ' + hsl(h, s, shade(dark, 4)) + ';',
-            '--color-bg-3: ' + hsl(h, s, shade(dark, 8)) + ';',
-            '--color-surface: ' + hsl(h, surfaceSat, shade(dark, 4)) + ';',
-            '--color-border: ' + hsl(h, borderSat, shade(dark, 10)) + ';',
-            '--color-border-2: ' + hsl(h, borderSat, shade(dark, 20)) + ';',
-            '--color-text: ' + hsl(ink, inkSat, p.inkLD) + ';',
-            '--color-text-2: ' + hsl(ink, inkSat, clamp(p.inkLD - 23, 0, 100)) + ';',
-            '--color-text-3: ' + hsl(ink, inkSat, clamp(p.inkLD - 40, 0, 100)) + ';',
-            '--color-accent: ' + hsl(a, accentSat, p.accentLD) + ';',
-            '--color-accent-text: ' + hsl(a, accentSat, clamp(p.accentLD - 12, 0, 100)) + ';',
-            '--color-accent-bg: ' + hsl(a, clamp(accentSat * 0.6, 0, 60), 14) + ';',
-            '--color-prose: ' + hsl(ink, inkSat, clamp(p.inkLD - 14, 0, 100)) + ';',
-            '}'
-          ].join('\n')
+          var lightVars = []
+          var darkVars = []
+
+          if (p.bgHue !== DEFAULTS.bgHue || p.bgSat !== DEFAULTS.bgSat || p.lightBg !== DEFAULTS.lightBg) {
+            var h = p.bgHue
+            var s = p.bgSat
+            var light = p.lightBg
+            var bg2Sat = clamp(s - 15, 0, 100)
+            var bg3Sat = clamp(s - 20, 0, 100)
+            var surfaceSat = clamp(s * 0.45, 0, 100)
+            var isWhite = light >= 100
+            lightVars.push(
+              '--color-bg: ' + hsl(h, s, light) + ';',
+              '--color-bg-2: ' + hsl(h, bg2Sat, isWhite ? 100 : shade(light, 6)) + ';',
+              '--color-bg-3: ' + hsl(h, bg3Sat, isWhite ? 100 : shade(light, 12)) + ';',
+              '--color-surface: ' + hsl(h, surfaceSat, clamp(light > 50 ? light + 3 : light - 3, 0, 100)) + ';',
+              '--color-border: ' + hsl(h, surfaceSat, shade(light, 17)) + ';',
+              '--color-border-2: ' + hsl(h, surfaceSat, shade(light, 36)) + ';'
+            )
+          }
+
+          if (p.accentHue !== DEFAULTS.accentHue || p.accentSat !== DEFAULTS.accentSat || p.accentL !== DEFAULTS.accentL) {
+            lightVars.push(
+              '--color-accent: ' + hsl(p.accentHue, p.accentSat, p.accentL) + ';',
+              '--color-accent-text: ' + hsl(p.accentHue + 0.6, p.accentSat * 0.922, clamp(p.accentL - 5.5, 0, 100)) + ';',
+              '--color-accent-bg: ' + hsl(p.accentHue, clamp(p.accentSat * 0.35, 0, 40), p.lightBg >= 100 ? 100 : 94) + ';'
+            )
+          }
+
+          if (p.inkHue !== DEFAULTS.inkHue || p.inkSat !== DEFAULTS.inkSat || p.inkL !== DEFAULTS.inkL) {
+            lightVars.push(
+              '--color-text: ' + hsl(p.inkHue, p.inkSat, p.inkL) + ';',
+              '--color-text-2: ' + hsl(p.inkHue, p.inkSat, clamp(p.inkL + 20.4, 0, 100)) + ';',
+              '--color-text-3: ' + hsl(p.inkHue, p.inkSat, clamp(p.inkL + 27.9, 0, 100)) + ';',
+              '--color-prose: ' + hsl(p.inkHue, p.inkSat, clamp(p.inkL + 9.2, 0, 100)) + ';'
+            )
+          }
+
+          if (p.bgHueD !== DEFAULTS.bgHueD || p.bgSatD !== DEFAULTS.bgSatD || p.darkBg !== DEFAULTS.darkBg) {
+            var dh = p.bgHueD
+            var ds = p.bgSatD
+            var dark = p.darkBg
+            var darkSurfaceSat = clamp(ds * 0.45, 0, 100)
+            darkVars.push(
+              '--color-bg: ' + hsl(dh, ds, dark) + ';',
+              '--color-bg-2: ' + hsl(dh, ds, shade(dark, 4)) + ';',
+              '--color-bg-3: ' + hsl(dh, ds, shade(dark, 8)) + ';',
+              '--color-surface: ' + hsl(dh, darkSurfaceSat, shade(dark, 4)) + ';',
+              '--color-border: ' + hsl(dh, darkSurfaceSat, shade(dark, 10)) + ';',
+              '--color-border-2: ' + hsl(dh, darkSurfaceSat, shade(dark, 20)) + ';'
+            )
+          }
+
+          if (p.accentHueD !== DEFAULTS.accentHueD || p.accentSatD !== DEFAULTS.accentSatD || p.accentLD !== DEFAULTS.accentLD) {
+            darkVars.push(
+              '--color-accent: ' + hsl(p.accentHueD, p.accentSatD, p.accentLD) + ';',
+              '--color-accent-text: ' + hsl(p.accentHueD + 1.9, p.accentSatD * 0.899, clamp(p.accentLD - 15.3, 0, 100)) + ';',
+              '--color-accent-bg: ' + hsl(p.accentHueD, clamp(p.accentSatD * 0.6, 0, 60), 14) + ';'
+            )
+          }
+
+          if (p.inkHueD !== DEFAULTS.inkHueD || p.inkSatD !== DEFAULTS.inkSatD || p.inkLD !== DEFAULTS.inkLD) {
+            darkVars.push(
+              '--color-text: ' + hsl(p.inkHueD, p.inkSatD, p.inkLD) + ';',
+              '--color-text-2: ' + hsl(p.inkHueD, p.inkSatD, clamp(p.inkLD - 24.4, 0, 100)) + ';',
+              '--color-text-3: ' + hsl(p.inkHueD, p.inkSatD, clamp(p.inkLD - 35.1, 0, 100)) + ';',
+              '--color-prose: ' + hsl(p.inkHueD, p.inkSatD, clamp(p.inkLD - 13.4, 0, 100)) + ';'
+            )
+          }
+
+          var rules = []
+          if (lightVars.length) rules.push(':root[data-palette="custom"] {\n' + lightVars.join('\n') + '\n}')
+          if (darkVars.length) rules.push('.dark[data-palette="custom"] {\n' + darkVars.join('\n') + '\n}')
+          return rules.join('\n')
         }
         function load() {
           try {
@@ -164,6 +239,7 @@ const imageUrl = new URL(image, Astro.site).href;
           return null
         }
         var saved = load()
+        if (saved && samePalette(saved, DEFAULTS)) saved = null
         var current = saved || Object.assign({}, DEFAULTS)
         var original = !saved
         function setBgStyle(style) {
@@ -200,8 +276,10 @@ const imageUrl = new URL(image, Astro.site).href;
           return Object.assign({}, current)
         }
         function preview(p) {
+          var next = normalize(Object.assign({}, current, p || {}))
+          if (samePalette(next, DEFAULTS)) return showOriginal()
           original = false
-          current = normalize(Object.assign({}, current, p || {}))
+          current = next
           render()
           return Object.assign({}, current)
         }
@@ -226,6 +304,7 @@ const imageUrl = new URL(image, Astro.site).href;
           setBgStyle('off')
           return Object.assign({}, DEFAULTS)
         }
+        if (saved) render()
         window.__palette = {
           DEFAULTS: Object.assign({}, DEFAULTS),
           current: function () { return Object.assign({}, current) },

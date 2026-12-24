@@ -333,19 +333,6 @@ function isActive(href: string): boolean {
 			localStorage.setItem("theme", isDark ? "dark" : "light");
 		}
 
-		function syncPaletteMode(picker) {
-			const isDark = html.classList.contains("dark");
-			const lightRow = picker.querySelector(".bg-mode-light");
-			const darkRow = picker.querySelector(".bg-mode-dark");
-			if (lightRow) lightRow.style.display = isDark ? "none" : "";
-			if (darkRow) darkRow.style.display = isDark ? "" : "none";
-		}
-
-		function handleThemeToggle() {
-			toggleTheme();
-			document.querySelectorAll(".bg-picker").forEach(syncPaletteMode);
-		}
-
 		document.addEventListener("DOMContentLoaded", () => {
 			const themeToggle = document.getElementById("theme-toggle");
 			const mobileThemeToggle = document.getElementById(
@@ -355,8 +342,8 @@ function isActive(href: string): boolean {
 				document.getElementById("mobile-menu-toggle");
 			const mobileMenu = document.getElementById("mobile-menu");
 
-			themeToggle?.addEventListener("click", handleThemeToggle);
-			mobileThemeToggle?.addEventListener("click", handleThemeToggle);
+			themeToggle?.addEventListener("click", toggleTheme);
+			mobileThemeToggle?.addEventListener("click", toggleTheme);
 
 			const hamburgerIcon = document.getElementById("hamburger-icon");
 			const closeIcon = document.getElementById("close-icon");
@@ -433,7 +420,8 @@ function isActive(href: string): boolean {
 
 			// Appearance palette (stored locally in the browser, no server round-trip)
 			const pickers = document.querySelectorAll(".bg-picker");
-			const DEFAULTS = window.__paletteDefaults ?? {};
+			const DEFAULTS =
+				window.__palette?.DEFAULTS ?? window.__paletteDefaults ?? {};
 
 			function clamp(value, min, max) {
 				return Math.min(max, Math.max(min, value));
@@ -486,17 +474,32 @@ function isActive(href: string): boolean {
 			}
 
 			function randomPalette() {
+				const bgHue = Math.floor(Math.random() * 360);
+				const bgSat = Math.floor(20 + Math.random() * 38);
+				const accentHue = Math.floor(Math.random() * 360);
+				const accentSat = Math.floor(45 + Math.random() * 36);
+				const inkHue = Math.floor(Math.random() * 360);
+				const inkSat = Math.floor(6 + Math.random() * 9);
 				return {
-					bgHue: Math.floor(Math.random() * 360),
-					bgSat: Math.floor(20 + Math.random() * 38),
+					bgHue,
+					bgSat,
 					lightBg: Math.floor(78 + Math.random() * 18),
 					darkBg: Math.floor(4 + Math.random() * 12),
-					accentHue: Math.floor(Math.random() * 360),
-					accentSat: Math.floor(45 + Math.random() * 36),
-					inkHue: Math.floor(Math.random() * 360),
-						inkSat: Math.floor(6 + Math.random() * 9),
-						accentL: 30, accentLD: 72, inkL: 10, inkLD: 97,
-						bgStyle: 'off',
+					bgHueD: bgHue,
+					bgSatD: bgSat,
+					accentHue,
+					accentSat,
+					accentL: 30,
+					accentLD: 72,
+					accentHueD: accentHue,
+					accentSatD: accentSat,
+					inkHue,
+					inkSat,
+					inkL: 10,
+					inkLD: 97,
+					inkHueD: inkHue,
+					inkSatD: inkSat,
+					bgStyle: 'off',
 				};
 			}
 
@@ -525,9 +528,25 @@ function isActive(href: string): boolean {
 
 			function getSlotHsl(palette, slot) {
 				const dark = isDarkMode();
-				if (slot === 'bg') return { h: palette.bgHue, s: palette.bgSat, l: dark ? palette.darkBg : palette.lightBg };
-				if (slot === 'accent') return { h: palette.accentHue, s: palette.accentSat, l: dark ? palette.accentLD : palette.accentL };
-				return { h: palette.inkHue, s: palette.inkSat, l: dark ? palette.inkLD : palette.inkL };
+				if (slot === 'bg') {
+					return {
+						h: dark ? palette.bgHueD : palette.bgHue,
+						s: dark ? palette.bgSatD : palette.bgSat,
+						l: dark ? palette.darkBg : palette.lightBg,
+					};
+				}
+				if (slot === 'accent') {
+					return {
+						h: dark ? palette.accentHueD : palette.accentHue,
+						s: dark ? palette.accentSatD : palette.accentSat,
+						l: dark ? palette.accentLD : palette.accentL,
+					};
+				}
+				return {
+					h: dark ? palette.inkHueD : palette.inkHue,
+					s: dark ? palette.inkSatD : palette.inkSat,
+					l: dark ? palette.inkLD : palette.inkL,
+				};
 			}
 
 			function luminance(hex) {
@@ -572,7 +591,10 @@ function isActive(href: string): boolean {
 				const square = picker.querySelector('[data-sv-square]');
 
 				if (hexInput && document.activeElement !== hexInput) hexInput.value = hex;
-				if (hueInput) hueInput.value = String(Math.round(h));
+				if (hueInput) {
+					hueInput.value = String(Math.round(h));
+					hueInput.style.setProperty('--hue-color', `hsl(${Math.round(h)}, 100%, 50%)`);
+				}
 				if (square) square.style.setProperty('--sv-hue', String(Math.round(h)));
 				if (thumb) {
 					thumb.style.left = `${clamp(s, 0, 100)}%`;
@@ -586,20 +608,35 @@ function isActive(href: string): boolean {
 				const dark = isDarkMode();
 				const next = {};
 				if (slot === 'bg') {
-					next.bgHue = h;
-					next.bgSat = sat;
-					if (dark) next.darkBg = light;
-					else next.lightBg = light;
+					if (dark) {
+						next.bgHueD = h;
+						next.bgSatD = sat;
+						next.darkBg = light;
+					} else {
+						next.bgHue = h;
+						next.bgSat = sat;
+						next.lightBg = light;
+					}
 				} else if (slot === 'accent') {
-					next.accentHue = h;
-					next.accentSat = sat;
-					if (dark) next.accentLD = light;
-					else next.accentL = light;
+					if (dark) {
+						next.accentHueD = h;
+						next.accentSatD = sat;
+						next.accentLD = light;
+					} else {
+						next.accentHue = h;
+						next.accentSat = sat;
+						next.accentL = light;
+					}
 				} else {
-					next.inkHue = h;
-					next.inkSat = sat;
-					if (dark) next.inkLD = light;
-					else next.inkL = light;
+					if (dark) {
+						next.inkHueD = h;
+						next.inkSatD = sat;
+						next.inkLD = light;
+					} else {
+						next.inkHue = h;
+						next.inkSat = sat;
+						next.inkL = light;
+					}
 				}
 				return window.__palette?.preview(next) ?? next;
 			}
@@ -704,9 +741,19 @@ function isActive(href: string): boolean {
 					const active = picker.dataset.activeSlot ?? 'bg';
 					const current = window.__palette?.current() ?? {};
 					const next = { ...current };
-					if (active === 'bg') next.bgHue = hue;
-					if (active === 'accent') next.accentHue = hue;
-					if (active === 'ink') next.inkHue = hue;
+					const dark = isDarkMode();
+					if (active === 'bg') {
+						if (dark) next.bgHueD = hue;
+						else next.bgHue = hue;
+					}
+					if (active === 'accent') {
+						if (dark) next.accentHueD = hue;
+						else next.accentHue = hue;
+					}
+					if (active === 'ink') {
+						if (dark) next.inkHueD = hue;
+						else next.inkHue = hue;
+					}
 					const previewed = window.__palette?.preview(next) ?? next;
 					writePickerState(picker, previewed);
 				});
@@ -761,7 +808,20 @@ function isActive(href: string): boolean {
 						try {
 							const raw = button.getAttribute("data-preset");
 							if (!raw) return;
-							const payload = { accentL: DEFAULTS.accentL, accentLD: DEFAULTS.accentLD, inkL: DEFAULTS.inkL, inkLD: DEFAULTS.inkLD, ...JSON.parse(raw) };
+							const preset = JSON.parse(raw);
+							const payload = {
+								bgHueD: preset.bgHue,
+								bgSatD: preset.bgSat,
+								accentHueD: preset.accentHue,
+								accentSatD: preset.accentSat,
+								inkHueD: preset.inkHue,
+								inkSatD: preset.inkSat,
+								accentL: DEFAULTS.accentL,
+								accentLD: DEFAULTS.accentLD,
+								inkL: DEFAULTS.inkL,
+								inkLD: DEFAULTS.inkLD,
+								...preset,
+							};
 							const previewed = window.__palette?.preview(payload) ?? payload;
 							writePickerState(picker, previewed);
 						} catch {}
