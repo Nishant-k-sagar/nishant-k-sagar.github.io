@@ -1,7 +1,7 @@
 ---
 title: "Started my CP Journey"
 date: "2023-07-24"
-type: "work"
+type: "milestone"
 description: "Around July '24, I started my CP Journey, learned C++ STL and got introduced to codechef for competitive programming"
 status: "published"
 ---

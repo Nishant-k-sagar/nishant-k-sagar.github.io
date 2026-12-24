@@ -1,7 +1,7 @@
 ---
 title: "Built To-Dos app"
 date: "2023-06-12"
-type: "work"
+type: "milestone"
 description: "Around this time, I built my first full stack project. It was a todos app with all features including auth."
 status: "published"
 ---

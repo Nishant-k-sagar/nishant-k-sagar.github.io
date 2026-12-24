@@ -7,7 +7,7 @@ import ProjectCard from "../components/ProjectCard.astro";
 import ExperienceItem from "../components/ExperienceItem.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import { getCollection, render } from "astro:content";
-import { sortPosts, sortProjects } from "../utils/sort-posts";
+import { sortExperience, sortPosts, sortProjects } from "../utils/sort-posts";
 
 const allBlogPosts = await getCollection(
 	"blog",
@@ -31,20 +31,9 @@ const skillGroups = (
 ).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 
 // Work experience, newest first by start month (entries without a start go last).
-const experiences = (
-	await getCollection("experience", ({ data }) => data.status === "published")
-).sort((a, b) => {
-	const aStart = a.data.start ?? "";
-	const bStart = b.data.start ?? "";
-	if (aStart !== bStart) {
-		if (!aStart) return 1;
-		if (!bStart) return -1;
-		return bStart.localeCompare(aStart);
-	}
-	return (
-		a.data.order - b.data.order || a.data.title.localeCompare(b.data.title)
-	);
-});
+const experiences = sortExperience(
+	await getCollection("experience", ({ data }) => data.status === "published"),
+);
 
 // Filter only featured items first, then sort by date latest, take top 3
 const recentPosts = sortPosts(

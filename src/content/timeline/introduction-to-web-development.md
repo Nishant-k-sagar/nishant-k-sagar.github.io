@@ -1,7 +1,7 @@
 ---
 title: "Introduction to web development"
 date: "2023-01-12"
-type: "work"
+type: "milestone"
 description: "I was introduced to the world of web development by our institute's Programming club."
 status: "published"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Scrimba for react"
 date: "2023-04-01"
-type: "work"
+type: "milestone"
 description: "After basics of HTML and javascript, I started to learn basics of react from scrimba."
 status: "published"
 ---

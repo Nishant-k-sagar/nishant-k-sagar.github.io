@@ -1,7 +1,7 @@
 ---
 title: "DSA-Cookbook"
 date: "2026-04-11"
-type: "work"
+type: "milestone"
 description: "As of Apr '26, this is the latest project other than the portfolio website itself"
 status: "published"
 ---

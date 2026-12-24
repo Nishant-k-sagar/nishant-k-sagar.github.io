@@ -1,7 +1,7 @@
 ---
 title: "Andro-goat and Android studio"
 date: "2024-03-07"
-type: "work"
+type: "milestone"
 description: "We, team of 5 were working on android application security for year long coursework."
 status: "published"
 ---

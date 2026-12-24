@@ -1,34 +1,24 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { formatDateShort, dateValue } from '../utils/format-date';
+import { formatDateShort, formatExperienceRange } from '../utils/format-date';
 import { generateTimeline, type TimelineEntry } from '../utils/generate-timeline';
+import { sortExperience } from '../utils/sort-posts';
 
-const allEntries = await generateTimeline();
+const mainEntries = await generateTimeline();
 
-// Filter and re-number Main Timeline (non-work entries)
-const mainEntries = allEntries
-  .filter(entry => entry.type !== 'work')
-  .sort((a, b) => dateValue(a.date) - dateValue(b.date) || a.id.localeCompare(b.id))
-  .map((entry, index) => ({ ...entry, number: index + 1 }))
-  .sort((a, b) => {
-    if (a.pinned && !b.pinned) return -1;
-    if (!a.pinned && b.pinned) return 1;
-    return (b.number || 0) - (a.number || 0);
-  });
-
-// Filter and re-number Experience Timeline (work entries only)
-const experienceEntries = allEntries
-  .filter(entry => entry.type === 'work')
-  .sort((a, b) => dateValue(a.date) - dateValue(b.date) || a.id.localeCompare(b.id))
-  .map((entry, index) => ({ ...entry, number: index + 1 }))
-  .sort((a, b) => {
-    if (a.pinned && !b.pinned) return -1;
-    if (!a.pinned && b.pinned) return 1;
-    return (b.number || 0) - (a.number || 0);
-  });
+const experienceEntries = sortExperience(
+  await getCollection('experience', ({ data }) => data.status === 'published'),
+).map((entry) => ({
+  entry,
+  range: formatExperienceRange(entry.data),
+  isCurrent:
+    entry.data.period?.trim().toLowerCase() === 'present' ||
+    (Boolean(entry.data.start) && !entry.data.end),
+}));
 
 const typeLabels: Record<TimelineEntry['type'], string> = {
   blog: 'Post',
@@ -149,35 +139,46 @@ function entryHref(entry: TimelineEntry): string {
             class="absolute bottom-2 left-[6px] top-2 w-px bg-border"
           ></span>
           <ol class="space-y-6">
-            {experienceEntries.map((entry) => (
+            {experienceEntries.map(({ entry, range, isCurrent }) => (
               <li class="relative pl-8 sm:pl-10">
                 <span
                   aria-hidden="true"
                   class:list={[
                     'absolute left-0 top-[3px] h-[13px] w-[13px] rounded-full border-2 border-accent',
-                    entry.highlighted ? 'bg-accent' : 'bg-bg',
+                    isCurrent ? 'bg-accent' : 'bg-bg',
                   ]}
                 ></span>
                 <article class="group border-b border-border pb-6">
                   <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-[11px] font-medium uppercase tracking-[0.08em] text-text-3">
-                    <time datetime={entry.date} class="tabular-nums">{formatDateShort(entry.date)}</time>
+                    {range && <span class="tabular-nums">{range}</span>}
                     <span class="inline-flex items-center rounded-full bg-bg-2 px-2 py-0.5 text-[10px] font-semibold text-text-2">
-                      {typeLabels[entry.type]}
+                      Experience
                     </span>
                   </div>
-                  <h2
-                    class:list={[
-                      'mt-1.5 max-w-[var(--measure)] font-serif text-[17px] font-semibold leading-snug tracking-[-0.01em] sm:text-lg',
-                      entry.highlighted ? 'text-accent-text' : 'text-text',
-                    ]}
-                  >
-                    <a href={entryHref(entry)} class="transition-colors group-hover:text-accent-text">
-                      {entry.title}
+                  <h2 class="mt-1.5 max-w-[var(--measure)] font-serif text-[17px] font-semibold leading-snug tracking-[-0.01em] sm:text-lg">
+                    <a
+                      href={`/experience/${entry.id}/`}
+                      class="text-text transition-colors group-hover:text-accent-text"
+                    >
+                      {entry.data.title}
                     </a>
                   </h2>
-                  {entry.description && (
+                  {
+                    (entry.data.company || entry.data.location) && (
+                      <p class="mt-1 font-sans text-[13px] font-medium leading-relaxed text-accent-text">
+                        {entry.data.company}
+                        {entry.data.location && (
+                          <span class="font-normal text-text-3">
+                            {" · "}
+                            {entry.data.location}
+                          </span>
+                        )}
+                      </p>
+                    )
+                  }
+                  {entry.data.excerpt && (
                     <p class="mt-1.5 max-w-[var(--measure)] font-serif text-[15px] leading-[1.7] text-text-2">
-                      {entry.description}
+                      {entry.data.excerpt}
                     </p>
                   )}
                 </article>

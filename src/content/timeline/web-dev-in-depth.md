@@ -1,7 +1,7 @@
 ---
 title: "Diving deep into web development"
 date: "2023-12-13"
-type: "work"
+type: "milestone"
 description: "Again, I came back to learn web development, In depth. learned the first principles."
 status: "published"
 ---

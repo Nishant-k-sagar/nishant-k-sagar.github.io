@@ -32,3 +32,19 @@ export function sortPosts(
 export function sortProjects(projects: CollectionEntry<'projects'>[]) {
   return newestFirst(projects);
 }
+
+/** Work experience newest first by start month; entries without a start go last. */
+export function sortExperience(experiences: CollectionEntry<'experience'>[]) {
+  return [...experiences].sort((a, b) => {
+    const aStart = a.data.start ?? '';
+    const bStart = b.data.start ?? '';
+    if (aStart !== bStart) {
+      if (!aStart) return 1;
+      if (!bStart) return -1;
+      return bStart.localeCompare(aStart);
+    }
+    return (
+      a.data.order - b.data.order || a.data.title.localeCompare(b.data.title)
+    );
+  });
+}
