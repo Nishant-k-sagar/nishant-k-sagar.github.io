@@ -836,6 +836,22 @@ function isActive(href: string): boolean {
 
 			// Page routing loader
 			const loader = document.getElementById("page-loader");
+			let progressTimer = 0;
+			function clearLoader() {
+				if (!loader) return;
+				window.clearTimeout(progressTimer);
+				progressTimer = 0;
+				loader.style.transition = "none";
+				loader.style.opacity = "0";
+				loader.style.width = "0%";
+				loader.getBoundingClientRect();
+				loader.style.transition = "";
+			}
+			// Back-forward cache restores the DOM with the bar still at its pre-navigation
+			// state, so clear it as soon as the restored page is shown.
+			window.addEventListener("pageshow", (event) => {
+				if (event.persisted) clearLoader();
+			});
 			document.addEventListener("click", (e) => {
 				const link = e.target.closest("a");
 				if (link && link.href) {
@@ -847,9 +863,9 @@ function isActive(href: string): boolean {
 					if (isInternal && !isAnchor && !isNewTab && !link.hasAttribute("download")) {
 						loader.style.opacity = "1";
 						loader.style.width = "30%";
-						
+						window.clearTimeout(progressTimer);
 						// Simulate loading progress
-						setTimeout(() => {
+						progressTimer = window.setTimeout(() => {
 							if (loader.style.width === "30%") {
 								loader.style.width = "60%";
 							}
