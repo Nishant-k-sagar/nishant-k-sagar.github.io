@@ -17,6 +17,7 @@ export default {
         accent: 'var(--color-accent)',
         'accent-bg': 'var(--color-accent-bg)',
         'accent-text': 'var(--color-accent-text)',
+        'accent-soft': 'color-mix(in srgb, var(--color-accent) 14%, transparent)',
       },
       fontFamily: {
         serif: ['Literata Variable', 'Literata', 'Georgia', 'Cambria', 'Times New Roman', 'serif'],

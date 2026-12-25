@@ -11,6 +11,13 @@ const navItems = [
 	{ href: "/socials", label: "Socials" },
 ];
 
+const utilityNavItems = [
+	{ href: "/now/", label: "Now" },
+	{ href: "/start-here/", label: "Start here" },
+	{ href: "/links/", label: "Links" },
+	{ href: "/rss.xml", label: "RSS" },
+];
+
 const currentPath = Astro.url.pathname;
 const searchActive =
 	currentPath === "/search" || currentPath.startsWith("/search/");
@@ -196,7 +203,7 @@ function isActive(href: string): boolean {
 					aria-label='Toggle menu'
 					aria-controls='mobile-menu'
 					aria-expanded='false'
-					class='inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-bg-2 hover:text-text sm:h-9 sm:w-9'>
+					class='inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-2 transition-colors hover:bg-bg-2 hover:text-text aria-expanded:bg-accent-soft aria-expanded:text-accent-text aria-expanded:hover:bg-accent-soft aria-expanded:hover:text-accent-text sm:h-9 sm:w-9'>
 					<svg
 						id='hamburger-icon'
 						class='h-5 w-5'
@@ -304,8 +311,8 @@ function isActive(href: string): boolean {
 							class:list={[
 								"flex items-center justify-between rounded-xl px-3.5 py-3 text-[15px] font-medium transition-colors",
 								isActive(item.href)
-									? "bg-accent-bg text-accent-text"
-									: "text-text-2 hover:bg-bg-2 hover:text-text",
+									? "bg-accent-soft text-accent-text"
+									: "text-text-2 hover:bg-bg-2 hover:text-text active:bg-accent-soft active:text-accent-text data-[pending]:bg-accent-soft data-[pending]:text-accent-text",
 							]}>
 							{item.label}
 							{isActive(item.href) && (
@@ -316,10 +323,20 @@ function isActive(href: string): boolean {
 				}
 			</div>
 			<div class='mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border px-3.5 pb-1 pt-3 text-[13px] font-medium text-text-3'>
-				<a href='/now/' class='transition-colors hover:text-accent-text'>Now</a>
-				<a href='/start-here/' class='transition-colors hover:text-accent-text'>Start here</a>
-				<a href='/links/' class='transition-colors hover:text-accent-text'>Links</a>
-				<a href='/rss.xml' class='transition-colors hover:text-accent-text'>RSS</a>
+				{
+					utilityNavItems.map((item) => (
+						<a
+							href={item.href}
+							aria-current={isActive(item.href) ? "page" : undefined}
+							class:list={[
+								"transition-colors hover:text-accent-text active:text-accent-text data-[pending]:text-accent-text data-[pending]:underline data-[pending]:decoration-accent data-[pending]:underline-offset-4",
+								isActive(item.href) &&
+									"font-semibold text-accent-text underline decoration-accent underline-offset-4",
+							]}>
+							{item.label}
+						</a>
+					))
+				}
 			</div>
 		</nav>
 	</div>
@@ -355,6 +372,23 @@ function isActive(href: string): boolean {
 				closeIcon?.classList.toggle("hidden", !open);
 				mobileMenuToggle?.setAttribute("aria-expanded", String(open));
 			}
+
+			// Highlight the tapped menu item immediately while the next page loads.
+			function clearPendingMobileLinks() {
+				mobileMenu?.querySelectorAll("a[data-pending]").forEach((link) => {
+					link.removeAttribute("data-pending");
+				});
+			}
+
+			mobileMenu?.addEventListener("click", (event) => {
+				if (!(event.target instanceof Element)) return;
+				const link = event.target.closest("a");
+				if (!link || !mobileMenu.contains(link)) return;
+				clearPendingMobileLinks();
+				link.setAttribute("data-pending", "true");
+			});
+
+			window.addEventListener("pageshow", clearPendingMobileLinks);
 
 			// Search icon + expandable search bar
 			const searchToggles = document.querySelectorAll(".search-toggle");
